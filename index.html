@@ -15,7 +15,6 @@
             --ink-soft: #59524a;
             --accent: #7c3f28;
             --accent-hover: #5e2e1c;
-            --gold: #9b7a4b;
             --line: #dcd4c8;
             --radius-lg: 16px;
             --radius-md: 10px;
@@ -43,10 +42,6 @@
         h1, h2, h3, .brand-name {
             font-family: 'Cormorant Garamond', serif;
             letter-spacing: 0.01em;
-        }
-
-        .is-hidden {
-            display: none !important;
         }
 
         .container {
@@ -101,28 +96,22 @@
         .desktop-nav {
             display: flex;
             align-items: center;
-            gap: 24px;
+            gap: 26px;
         }
 
-        .desktop-nav a,
-        .nav-reveal-btn {
+        .desktop-nav a {
             text-decoration: none;
             color: var(--ink);
-            font-size: 0.85rem;
+            font-size: 0.88rem;
             font-weight: 600;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             padding: 4px 0;
-            border: none;
-            background: transparent;
-            font-family: inherit;
-            cursor: pointer;
             border-bottom: 2px solid transparent;
             transition: color 0.2s ease, border-color 0.2s ease;
         }
 
-        .desktop-nav a:hover,
-        .nav-reveal-btn:hover {
+        .desktop-nav a:hover {
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
@@ -246,14 +235,12 @@
             display: flex;
         }
 
-        .mobile-nav a,
-        .mobile-nav .nav-reveal-btn {
+        .mobile-nav a {
             text-decoration: none;
             color: var(--ink);
             font-size: 0.95rem;
             font-weight: 600;
             padding: 8px 0;
-            text-align: left;
             border-bottom: 1px solid var(--line);
         }
 
@@ -331,26 +318,6 @@
             background: var(--accent-hover);
         }
 
-        .btn-secondary {
-            background: transparent;
-            color: var(--ink);
-            border: 1px solid var(--ink);
-            border-radius: var(--radius-md);
-            padding: 11px 20px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            cursor: pointer;
-            display: inline-block;
-            transition: background 0.2s ease, color 0.2s ease;
-        }
-
-        .btn-secondary:hover {
-            background: var(--ink);
-            color: #fff;
-        }
-
         .edition-bar {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -378,14 +345,9 @@
             display: block;
         }
 
-        /* Section Layout */
+        /* Catalog Section */
         .section {
             padding: 64px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .section-alt {
-            background: var(--surface-alt);
         }
 
         .section-top {
@@ -409,7 +371,6 @@
             font-size: 0.94rem;
         }
 
-        /* Catalog Controls */
         .catalog-bar {
             display: flex;
             flex-wrap: wrap;
@@ -461,7 +422,6 @@
             outline-offset: 1px;
         }
 
-        /* Catalog Grid */
         .catalog-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -511,8 +471,52 @@
         .garment-desc {
             color: var(--ink-soft);
             font-size: 0.9rem;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
             flex: 1;
+        }
+
+        /* Size Selector */
+        .size-block {
+            margin-bottom: 14px;
+        }
+
+        .size-label {
+            display: block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--ink-soft);
+            margin-bottom: 6px;
+        }
+
+        .size-group {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+
+        .size-btn {
+            background: var(--bg);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 6px 0;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .size-btn:hover {
+            border-color: var(--ink);
+        }
+
+        .size-btn.selected {
+            background: var(--ink);
+            border-color: var(--ink);
+            color: #fff;
         }
 
         .garment-foot {
@@ -544,150 +548,6 @@
 
         .add-item-btn:hover {
             background: var(--accent);
-        }
-
-        /* 4 Owners Grid */
-        .owners-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 20px;
-        }
-
-        .owner-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-        }
-
-        .owner-card img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            object-position: center top;
-            display: block;
-        }
-
-        .owner-body {
-            padding: 16px 18px 20px;
-        }
-
-        .owner-title {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--gold);
-            margin-bottom: 4px;
-        }
-
-        .owner-body h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .owner-body p {
-            color: var(--ink-soft);
-            font-size: 0.88rem;
-        }
-
-        /* House & Hours */
-        .house-grid {
-            display: grid;
-            grid-template-columns: 1.25fr 0.75fr;
-            gap: 28px;
-            align-items: start;
-        }
-
-        .house-card,
-        .schedule-card,
-        .appointment-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 28px;
-            box-shadow: var(--shadow);
-        }
-
-        .house-card h2 {
-            font-size: 2rem;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        .house-card p {
-            color: var(--ink-soft);
-            margin-bottom: 14px;
-            font-size: 0.95rem;
-        }
-
-        .house-card p:last-child {
-            margin-bottom: 0;
-        }
-
-        .schedule-card h3 {
-            font-size: 1.4rem;
-            font-weight: 600;
-            margin-bottom: 14px;
-        }
-
-        .schedule-row {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 0;
-            border-bottom: 1px solid var(--line);
-            font-size: 0.9rem;
-        }
-
-        .schedule-row:last-child {
-            border-bottom: none;
-        }
-
-        /* Appointment Form */
-        .appointment-card {
-            max-width: 780px;
-        }
-
-        .fields-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin-bottom: 18px;
-        }
-
-        .field label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .field input,
-        .field select {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            background: var(--bg);
-            color: var(--ink);
-            font-family: inherit;
-            font-size: 0.92rem;
-        }
-
-        .field input:focus,
-        .field select:focus {
-            outline: 2px solid var(--accent);
-            outline-offset: 1px;
-        }
-
-        .status-text {
-            margin-top: 14px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--accent);
         }
 
         /* Footer */
@@ -760,6 +620,29 @@
             flex-direction: column;
             gap: 12px;
             margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+
+        .field input:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
         }
 
         .modal-alert {
@@ -835,6 +718,13 @@
             font-size: 0.94rem;
         }
 
+        .bag-entry-meta {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 2px 0;
+        }
+
         .bag-entry-price {
             font-size: 0.84rem;
             color: var(--ink-soft);
@@ -882,9 +772,6 @@
             .catalog-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-            .owners-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
         }
 
         @media (max-width: 860px) {
@@ -895,8 +782,7 @@
             .menu-toggle {
                 display: inline-block;
             }
-            .hero-grid,
-            .house-grid {
+            .hero-grid {
                 grid-template-columns: 1fr;
             }
             .hero-visual img {
@@ -921,9 +807,7 @@
             .section {
                 padding: 44px 0;
             }
-            .catalog-grid,
-            .owners-grid,
-            .fields-grid {
+            .catalog-grid {
                 grid-template-columns: 1fr;
             }
             .search-box {
@@ -947,11 +831,8 @@
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="#top">Home</a>
                 <a href="#catalog">Catalog</a>
-                <a href="#owners" class="nav-extra-link is-hidden" data-section-link="owners">4 Owners</a>
-                <a href="#house" class="nav-extra-link is-hidden" data-section-link="house">The House</a>
-                <a href="#fitting" class="nav-extra-link is-hidden" data-section-link="fitting">Fitting</a>
-                <button type="button" class="nav-reveal-btn" id="toggleExtraSectionsBtn">Show More</button>
             </nav>
 
             <div class="header-controls">
@@ -971,11 +852,8 @@
         </div>
 
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+            <a href="#top">Home</a>
             <a href="#catalog">Catalog</a>
-            <a href="#owners" class="nav-extra-link is-hidden" data-section-link="owners">4 Owners</a>
-            <a href="#house" class="nav-extra-link is-hidden" data-section-link="house">The House</a>
-            <a href="#fitting" class="nav-extra-link is-hidden" data-section-link="fitting">Fitting</a>
-            <button type="button" class="nav-reveal-btn" id="mobileToggleExtraBtn">Show More Sections</button>
             <div class="mobile-auth" id="mobileAuth">
                 <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
                 <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
@@ -995,7 +873,6 @@
                     </p>
                     <div class="hero-actions">
                         <a href="#catalog" class="btn-primary">View Catalog</a>
-                        <button type="button" class="btn-secondary" id="heroRevealBtn">Show Owners, House &amp; Fitting</button>
                     </div>
                     <div class="edition-bar">
                         <span id="editionLabel"><strong>Current Edit:</strong> Sand Linen &amp; Umber</span>
@@ -1019,7 +896,7 @@
                         <span class="kicker">Seasonal Selection</span>
                         <h2>Curated Garments</h2>
                     </div>
-                    <p>Filter by category or search by cut, weave, or garment type.</p>
+                    <p>Choose a size (S, M, L, XL) on any garment card before adding to your bag.</p>
                 </div>
 
                 <div class="catalog-bar">
@@ -1040,139 +917,6 @@
                 </div>
 
                 <div class="catalog-grid" id="catalogGrid"></div>
-            </div>
-        </section>
-
-        <section class="section section-alt is-hidden" id="owners" data-extra-section="owners">
-            <div class="container">
-                <div class="section-top">
-                    <div>
-                        <span class="kicker">Leadership</span>
-                        <h2>The 4 Owners</h2>
-                    </div>
-                    <p>The four partners guiding design, textiles, tailoring, and client service.</p>
-                </div>
-
-                <div class="owners-grid">
-                    <article class="owner-card">
-                        <img
-                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
-                            alt="Tala Mendoza, Co-Owner and Creative Director"
-                        >
-                        <div class="owner-body">
-                            <div class="owner-title">Creative Direction</div>
-                            <h3>Tala Mendoza</h3>
-                            <p>Directs seasonal silhouettes, palette direction, and garment proportion.</p>
-                        </div>
-                    </article>
-
-                    <article class="owner-card">
-                        <img
-                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
-                            alt="Mateo Cruz, Co-Owner and Textile Lead"
-                        >
-                        <div class="owner-body">
-                            <div class="owner-title">Textile Sourcing</div>
-                            <h3>Mateo Cruz</h3>
-                            <p>Sources linen, poplin, and twill bolts and manages fabric finishing.</p>
-                        </div>
-                    </article>
-
-                    <article class="owner-card">
-                        <img
-                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600"
-                            alt="Bea Navarro, Co-Owner and Tailoring Lead"
-                        >
-                        <div class="owner-body">
-                            <div class="owner-title">Fit &amp; Tailoring</div>
-                            <h3>Bea Navarro</h3>
-                            <p>Oversees pattern grading, private fittings, and length adjustments.</p>
-                        </div>
-                    </article>
-
-                    <article class="owner-card">
-                        <img
-                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
-                            alt="Luis Ramos, Co-Owner and Operations Lead"
-                        >
-                        <div class="owner-body">
-                            <div class="owner-title">Operations &amp; Care</div>
-                            <h3>Luis Ramos</h3>
-                            <p>Manages showroom operations, bag holds, and client appointments.</p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section is-hidden" id="house" data-extra-section="house">
-            <div class="container house-grid">
-                <div class="house-card">
-                    <span class="kicker">The House</span>
-                    <h2>Thoughtful construction built for daily rotation.</h2>
-                    <p>
-                        DRIX FASHION STYLE focuses on versatile wardrobe pieces made from
-                        breathable natural fibers. Each fabric is pre-washed for soft handfeel
-                        and consistent drape across seasons.
-                    </p>
-                    <p>
-                        Clients visiting our showroom receive complimentary trouser and skirt
-                        hemming along with one-on-one sizing guidance.
-                    </p>
-                </div>
-
-                <aside class="schedule-card" aria-label="Showroom hours and location">
-                    <h3>Showroom Hours</h3>
-                    <div class="schedule-row"><span>Tuesday – Saturday</span><span>10:00 AM – 7:00 PM</span></div>
-                    <div class="schedule-row"><span>Sunday</span><span>12:00 PM – 6:00 PM</span></div>
-                    <div class="schedule-row"><span>Monday</span><span>By Appointment</span></div>
-                    <div class="schedule-row"><span>Showroom</span><span>Mactan Newtown, Lapu-Lapu</span></div>
-                </aside>
-            </div>
-        </section>
-
-        <section class="section section-alt is-hidden" id="fitting" data-extra-section="fitting">
-            <div class="container">
-                <div class="section-top">
-                    <div>
-                        <span class="kicker">Appointments</span>
-                        <h2>Book a Fitting Session</h2>
-                    </div>
-                    <p>Reserve a fitting slot with your preferred size and date.</p>
-                </div>
-
-                <form class="appointment-card" id="fittingForm">
-                    <div class="fields-grid">
-                        <div class="field">
-                            <label for="apptName">Full Name</label>
-                            <input type="text" id="apptName" placeholder="Marco Santos" required>
-                        </div>
-                        <div class="field">
-                            <label for="apptSize">Preferred Size</label>
-                            <select id="apptSize">
-                                <option value="Small">Small</option>
-                                <option value="Medium" selected>Medium</option>
-                                <option value="Large">Large</option>
-                                <option value="X-Large">X-Large</option>
-                            </select>
-                        </div>
-                        <div class="field">
-                            <label for="apptDate">Date</label>
-                            <input type="date" id="apptDate" required>
-                        </div>
-                        <div class="field">
-                            <label for="apptTime">Time</label>
-                            <select id="apptTime">
-                                <option value="11:00 AM">11:00 AM</option>
-                                <option value="01:30 PM">01:30 PM</option>
-                                <option value="03:30 PM">03:30 PM</option>
-                                <option value="05:00 PM">05:00 PM</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary">Confirm Appointment</button>
-                    <p class="status-text" id="fittingStatus" aria-live="polite"></p>
-                </form>
             </div>
         </section>
     </main>
@@ -1258,7 +1002,66 @@
         </div>
     </aside>
 
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import { getDatabase, ref, set, get, push } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA9mIOW_wLqKx_6o3OntVxmNAkvoB08RxQ",
+            authDomain: "drix-fashion-style.firebaseapp.com",
+            databaseURL: "https://drix-fashion-style-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "drix-fashion-style",
+            storageBucket: "drix-fashion-style.firebasestorage.app",
+            messagingSenderId: "103721360728",
+            appId: "1:103721360728:web:72a3ef5908e0795993992d",
+            measurementId: "G-CRRTHZWNE8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        function encodeEmailKey(email) {
+            return email.trim().toLowerCase().replace(/\./g, ",");
+        }
+
+        window.fbCreateUser = async function ({ name, email, password }) {
+            const key = encodeEmailKey(email);
+            const userRef = ref(db, `users/${key}`);
+            const snap = await get(userRef);
+            if (snap.exists()) {
+                return { ok: false, message: "An account with this email already exists." };
+            }
+            await set(userRef, {
+                name,
+                email: email.trim().toLowerCase(),
+                password,
+                createdAt: new Date().toISOString()
+            });
+            return { ok: true };
+        };
+
+        window.fbVerifyLogin = async function (email, password) {
+            const key = encodeEmailKey(email);
+            const snap = await get(ref(db, `users/${key}`));
+            if (!snap.exists()) return null;
+            const user = snap.val();
+            if (user.password !== password) return null;
+            return { name: user.name, email: user.email };
+        };
+
+        window.fbSaveBagHold = async function (holdPayload) {
+            const newHoldRef = push(ref(db, "bagHolds"));
+            await set(newHoldRef, {
+                ...holdPayload,
+                createdAt: new Date().toISOString()
+            });
+            return newHoldRef.key;
+        };
+    </script>
+
     <script>
+        const SIZES = ["S", "M", "L", "XL"];
+
         const GARMENTS = [
             {
                 id: "linen-camp",
@@ -1320,7 +1123,7 @@
         let searchTerm = "";
         let editionIndex = 0;
         let failedLogins = 0;
-        let extraSectionsVisible = false;
+        const selectedSizes = Object.fromEntries(GARMENTS.map((item) => [item.id, "M"]));
         let bag = JSON.parse(localStorage.getItem("drixFashionBag") || "[]");
 
         const catalogGrid = document.getElementById("catalogGrid");
@@ -1331,9 +1134,6 @@
         const bagScrim = document.getElementById("bagScrim");
         const mobileNav = document.getElementById("mobileNav");
         const menuToggleBtn = document.getElementById("menuToggleBtn");
-        const toggleExtraSectionsBtn = document.getElementById("toggleExtraSectionsBtn");
-        const mobileToggleExtraBtn = document.getElementById("mobileToggleExtraBtn");
-        const heroRevealBtn = document.getElementById("heroRevealBtn");
 
         function formatPeso(value) {
             return "₱" + value.toLocaleString("en-PH");
@@ -1341,28 +1141,6 @@
 
         function saveBag() {
             localStorage.setItem("drixFashionBag", JSON.stringify(bag));
-        }
-
-        function syncExtraSectionsVisibility(targetId) {
-            document.querySelectorAll("[data-extra-section]").forEach((sec) => {
-                sec.classList.toggle("is-hidden", !extraSectionsVisible);
-            });
-            document.querySelectorAll(".nav-extra-link").forEach((link) => {
-                link.classList.toggle("is-hidden", !extraSectionsVisible);
-            });
-
-            toggleExtraSectionsBtn.textContent = extraSectionsVisible ? "Hide Sections" : "Show More";
-            mobileToggleExtraBtn.textContent = extraSectionsVisible ? "Hide Extra Sections" : "Show More Sections";
-            heroRevealBtn.textContent = extraSectionsVisible
-                ? "Hide Owners, House & Fitting"
-                : "Show Owners, House & Fitting";
-
-            if (extraSectionsVisible && targetId) {
-                const targetEl = document.getElementById(targetId);
-                if (targetEl) {
-                    targetEl.scrollIntoView({ behavior: "smooth" });
-                }
-            }
         }
 
         function readUsers() {
@@ -1450,22 +1228,41 @@
             }
 
             catalogGrid.innerHTML = matches
-                .map(
-                    (item) => `
-                <article class="garment-card">
-                    <img src="${item.img}" alt="${item.name}">
-                    <div class="garment-body">
-                        <span class="garment-cat">${item.category}</span>
-                        <h3>${item.name}</h3>
-                        <p class="garment-desc">${item.desc}</p>
-                        <div class="garment-foot">
-                            <span class="price-tag">${formatPeso(item.price)}</span>
-                            <button type="button" class="add-item-btn" data-id="${item.id}">Add to Bag</button>
-                        </div>
-                    </div>
-                </article>
-            `
-                )
+                .map((item) => {
+                    const currentSize = selectedSizes[item.id] || "M";
+                    const sizeButtons = SIZES.map(
+                        (sz) => `
+                        <button
+                            type="button"
+                            class="size-btn ${currentSize === sz ? "selected" : ""}"
+                            data-size-id="${item.id}"
+                            data-size="${sz}"
+                            aria-pressed="${currentSize === sz}"
+                        >${sz}</button>
+                    `
+                    ).join("");
+
+                    return `
+                        <article class="garment-card">
+                            <img src="${item.img}" alt="${item.name}">
+                            <div class="garment-body">
+                                <span class="garment-cat">${item.category}</span>
+                                <h3>${item.name}</h3>
+                                <p class="garment-desc">${item.desc}</p>
+                                <div class="size-block">
+                                    <span class="size-label">Select Size: <strong id="sizeReadout-${item.id}">${currentSize}</strong></span>
+                                    <div class="size-group" role="group" aria-label="Sizes for ${item.name}">
+                                        ${sizeButtons}
+                                    </div>
+                                </div>
+                                <div class="garment-foot">
+                                    <span class="price-tag">${formatPeso(item.price)}</span>
+                                    <button type="button" class="add-item-btn" data-id="${item.id}">Add (${currentSize})</button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                })
                 .join("");
         }
 
@@ -1483,16 +1280,17 @@
 
             bagList.innerHTML = bag
                 .map(
-                    (entry) => `
+                    (entry, idx) => `
                 <div class="bag-entry">
                     <div>
                         <div class="bag-entry-name">${entry.name}</div>
+                        <div class="bag-entry-meta">Size: ${entry.size}</div>
                         <div class="bag-entry-price">${formatPeso(entry.price * entry.qty)}</div>
                     </div>
                     <div class="stepper">
-                        <button type="button" class="step-btn" data-step="dec" data-id="${entry.id}" aria-label="Decrease quantity">−</button>
+                        <button type="button" class="step-btn" data-step="dec" data-index="${idx}" aria-label="Decrease quantity">−</button>
                         <span>${entry.qty}</span>
-                        <button type="button" class="step-btn" data-step="inc" data-id="${entry.id}" aria-label="Increase quantity">+</button>
+                        <button type="button" class="step-btn" data-step="inc" data-index="${idx}" aria-label="Increase quantity">+</button>
                     </div>
                 </div>
             `
@@ -1503,12 +1301,19 @@
         function addGarment(id) {
             const garment = GARMENTS.find((g) => g.id === id);
             if (!garment) return;
+            const chosenSize = selectedSizes[id] || "M";
 
-            const existing = bag.find((item) => item.id === id);
+            const existing = bag.find((item) => item.id === id && item.size === chosenSize);
             if (existing) {
                 existing.qty += 1;
             } else {
-                bag.push({ id: garment.id, name: garment.name, price: garment.price, qty: 1 });
+                bag.push({
+                    id: garment.id,
+                    name: garment.name,
+                    size: chosenSize,
+                    price: garment.price,
+                    qty: 1
+                });
             }
 
             saveBag();
@@ -1527,35 +1332,11 @@
             bagScrim.classList.remove("open");
         }
 
-        toggleExtraSectionsBtn.addEventListener("click", () => {
-            extraSectionsVisible = !extraSectionsVisible;
-            syncExtraSectionsVisibility(extraSectionsVisible ? "owners" : null);
-        });
-
-        mobileToggleExtraBtn.addEventListener("click", () => {
-            extraSectionsVisible = !extraSectionsVisible;
-            setMobileMenu(false);
-            syncExtraSectionsVisibility(extraSectionsVisible ? "owners" : null);
-        });
-
-        heroRevealBtn.addEventListener("click", () => {
-            extraSectionsVisible = !extraSectionsVisible;
-            syncExtraSectionsVisibility(extraSectionsVisible ? "owners" : null);
-        });
-
-        document.querySelectorAll("[data-section-link]").forEach((link) => {
-            link.addEventListener("click", () => {
-                extraSectionsVisible = true;
-                syncExtraSectionsVisibility(null);
-                setMobileMenu(false);
-            });
-        });
-
         menuToggleBtn.addEventListener("click", () => {
             setMobileMenu(!mobileNav.classList.contains("open"));
         });
 
-        mobileNav.querySelectorAll("a:not([data-section-link])").forEach((link) => {
+        mobileNav.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => setMobileMenu(false));
         });
 
@@ -1569,28 +1350,41 @@
             });
         });
 
-        document.getElementById("signupForm").addEventListener("submit", (e) => {
+        document.getElementById("signupForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const name = document.getElementById("signupName").value.trim();
             const email = document.getElementById("signupEmail").value.trim().toLowerCase();
             const password = document.getElementById("signupPassword").value;
             const alertEl = document.getElementById("signupAlert");
 
-            const users = readUsers();
-            if (users.some((u) => u.email === email)) {
+            const localUsers = readUsers();
+            if (localUsers.some((u) => u.email === email)) {
                 alertEl.textContent = "An account with this email already exists.";
                 return;
             }
 
-            users.push({ name, email, password });
-            writeUsers(users);
+            if (window.fbCreateUser) {
+                try {
+                    const res = await window.fbCreateUser({ name, email, password });
+                    if (!res.ok) {
+                        alertEl.textContent = res.message;
+                        return;
+                    }
+                } catch (err) {
+                    alertEl.textContent = "Could not connect to database. Check rules or network.";
+                    return;
+                }
+            }
+
+            localUsers.push({ name, email, password });
+            writeUsers(localUsers);
             writeSession({ name, email });
             failedLogins = 0;
             e.target.reset();
             closeModal("signupModal");
         });
 
-        document.getElementById("loginForm").addEventListener("submit", (e) => {
+        document.getElementById("loginForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             const email = document.getElementById("loginEmail").value.trim().toLowerCase();
             const password = document.getElementById("loginPassword").value;
@@ -1601,9 +1395,20 @@
                 return;
             }
 
-            const matchedUser = readUsers().find(
-                (u) => u.email === email && u.password === password
-            );
+            let matchedUser = null;
+            if (window.fbVerifyLogin) {
+                try {
+                    matchedUser = await window.fbVerifyLogin(email, password);
+                } catch (err) {
+                    alertEl.textContent = "Database check failed. Sign-in blocked.";
+                    document.getElementById("loginPassword").value = "";
+                    return;
+                }
+            }
+
+            if (!matchedUser) {
+                matchedUser = readUsers().find((u) => u.email === email && u.password === password) || null;
+            }
 
             if (!matchedUser) {
                 failedLogins += 1;
@@ -1633,9 +1438,30 @@
         });
 
         catalogGrid.addEventListener("click", (e) => {
-            const btn = e.target.closest(".add-item-btn");
-            if (btn) {
-                addGarment(btn.dataset.id);
+            const sizeBtn = e.target.closest(".size-btn");
+            if (sizeBtn) {
+                const garmentId = sizeBtn.dataset.sizeId;
+                const chosenSize = sizeBtn.dataset.size;
+                selectedSizes[garmentId] = chosenSize;
+
+                const card = sizeBtn.closest(".garment-card");
+                card.querySelectorAll(".size-btn").forEach((btn) => {
+                    const isMatch = btn.dataset.size === chosenSize;
+                    btn.classList.toggle("selected", isMatch);
+                    btn.setAttribute("aria-pressed", String(isMatch));
+                });
+
+                const readout = document.getElementById(`sizeReadout-${garmentId}`);
+                if (readout) readout.textContent = chosenSize;
+
+                const addBtn = card.querySelector(".add-item-btn");
+                if (addBtn) addBtn.textContent = `Add (${chosenSize})`;
+                return;
+            }
+
+            const addBtn = e.target.closest(".add-item-btn");
+            if (addBtn) {
+                addGarment(addBtn.dataset.id);
                 openBag();
             }
         });
@@ -1644,8 +1470,8 @@
             const btn = e.target.closest(".step-btn");
             if (!btn) return;
 
-            const idx = bag.findIndex((item) => item.id === btn.dataset.id);
-            if (idx === -1) return;
+            const idx = Number(btn.dataset.index);
+            if (!Number.isInteger(idx) || !bag[idx]) return;
 
             if (btn.dataset.step === "inc") {
                 bag[idx].qty += 1;
@@ -1667,28 +1493,34 @@
         document.getElementById("closeBagBtn").addEventListener("click", closeBag);
         bagScrim.addEventListener("click", closeBag);
 
-        document.getElementById("checkoutBtn").addEventListener("click", () => {
+        document.getElementById("checkoutBtn").addEventListener("click", async () => {
             const note = document.getElementById("bagNote");
             if (!bag.length) {
                 note.textContent = "Please add at least one garment first.";
                 return;
             }
+
             const refCode = "DF-" + Math.floor(1000 + Math.random() * 9000);
+            const subtotal = bag.reduce((sum, entry) => sum + entry.price * entry.qty, 0);
+            const session = readSession();
+
+            if (window.fbSaveBagHold) {
+                try {
+                    await window.fbSaveBagHold({
+                        refCode,
+                        items: bag,
+                        subtotal,
+                        member: session ? session.email : "guest"
+                    });
+                } catch (err) {
+                    note.textContent = "Hold saved locally, but Firebase write failed.";
+                }
+            }
+
             bag = [];
             saveBag();
             renderBag();
             note.textContent = `Hold reference ${refCode} recorded for showroom pickup.`;
-        });
-
-        document.getElementById("fittingForm").addEventListener("submit", (e) => {
-            e.preventDefault();
-            const name = document.getElementById("apptName").value.trim();
-            const size = document.getElementById("apptSize").value;
-            const date = document.getElementById("apptDate").value;
-            const time = document.getElementById("apptTime").value;
-            document.getElementById("fittingStatus").textContent =
-                `Fitting (${size}) scheduled for ${name} on ${date} at ${time}.`;
-            e.target.reset();
         });
 
         renderAuth();
