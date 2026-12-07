@@ -96,24 +96,92 @@
         .desktop-nav {
             display: flex;
             align-items: center;
-            gap: 26px;
+            gap: 22px;
         }
 
-        .desktop-nav a {
+        .desktop-nav > a {
             text-decoration: none;
             color: var(--ink);
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 600;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             padding: 4px 0;
             border-bottom: 2px solid transparent;
             transition: color 0.2s ease, border-color 0.2s ease;
+            white-space: nowrap;
         }
 
-        .desktop-nav a:hover {
+        .desktop-nav > a:hover {
             color: var(--accent);
             border-bottom-color: var(--accent);
+        }
+
+        .nav-dropdown {
+            position: relative;
+        }
+
+        .nav-drop-btn {
+            background: transparent;
+            border: none;
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .nav-drop-btn:hover,
+        .nav-dropdown.open .nav-drop-btn {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .nav-drop-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            min-width: 220px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow);
+            padding: 8px;
+            z-index: 60;
+        }
+
+        .nav-dropdown.open .nav-drop-menu {
+            display: block;
+        }
+
+        .nav-drop-menu a {
+            display: block;
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.86rem;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        .nav-drop-menu a span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--ink-soft);
+        }
+
+        .nav-drop-menu a:hover {
+            background: var(--surface-alt);
+            color: var(--accent);
         }
 
         .header-controls {
@@ -225,7 +293,7 @@
         .mobile-nav {
             display: none;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             padding: 14px 24px 18px;
             background: var(--surface);
             border-bottom: 1px solid var(--line);
@@ -235,7 +303,7 @@
             display: flex;
         }
 
-        .mobile-nav a {
+        .mobile-nav > a {
             text-decoration: none;
             color: var(--ink);
             font-size: 0.95rem;
@@ -244,8 +312,32 @@
             border-bottom: 1px solid var(--line);
         }
 
-        .mobile-nav a:last-of-type {
-            border-bottom: none;
+        .mobile-owners-group {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mobile-owners-title {
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .mobile-owners-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            padding-left: 8px;
+        }
+
+        .mobile-owners-links a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.9rem;
+            padding: 4px 0;
         }
 
         .mobile-auth {
@@ -257,7 +349,7 @@
 
         /* Hero Section */
         .hero {
-            padding: 56px 0 48px;
+            padding: 52px 0 44px;
             border-bottom: 1px solid var(--line);
         }
 
@@ -275,7 +367,7 @@
             letter-spacing: 0.14em;
             text-transform: uppercase;
             color: var(--accent);
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .hero h1 {
@@ -318,6 +410,26 @@
             background: var(--accent-hover);
         }
 
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            border-radius: var(--radius-md);
+            padding: 11px 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--ink);
+            color: #fff;
+        }
+
         .edition-bar {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -336,7 +448,7 @@
 
         .hero-visual img {
             width: 100%;
-            height: 440px;
+            height: 430px;
             object-fit: cover;
             object-position: center top;
             border-radius: var(--radius-lg);
@@ -345,9 +457,14 @@
             display: block;
         }
 
-        /* Catalog Section */
+        /* Sections */
         .section {
-            padding: 64px 0;
+            padding: 60px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-alt {
+            background: var(--surface-alt);
         }
 
         .section-top {
@@ -356,7 +473,7 @@
             justify-content: space-between;
             align-items: flex-end;
             gap: 16px;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
 
         .section-top h2 {
@@ -367,7 +484,7 @@
 
         .section-top p {
             color: var(--ink-soft);
-            max-width: 44ch;
+            max-width: 46ch;
             font-size: 0.94rem;
         }
 
@@ -440,7 +557,7 @@
 
         .garment-card img {
             width: 100%;
-            height: 240px;
+            height: 230px;
             object-fit: cover;
             object-position: center top;
             display: block;
@@ -475,7 +592,6 @@
             flex: 1;
         }
 
-        /* Size Selector */
         .size-block {
             margin-bottom: 14px;
         }
@@ -550,6 +666,167 @@
             background: var(--accent);
         }
 
+        /* Fitting Booking & Owners */
+        .fitting-layout {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .panel-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .fields-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+
+        .status-text {
+            margin-top: 12px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .owners-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .owner-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .owner-role {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 4px;
+        }
+
+        .owner-card h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .owner-card p {
+            font-size: 0.88rem;
+            color: var(--ink-soft);
+        }
+
+        /* Live Database Records */
+        .db-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .db-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .db-card-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding-bottom: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .db-card-head h3 {
+            font-size: 1.35rem;
+            font-weight: 600;
+        }
+
+        .db-count {
+            font-size: 0.76rem;
+            font-weight: 700;
+            background: var(--surface-alt);
+            color: var(--accent);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .db-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        .db-row {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 0.84rem;
+        }
+
+        .db-row strong {
+            display: block;
+            color: var(--ink);
+            font-size: 0.9rem;
+        }
+
+        .db-row span {
+            color: var(--ink-soft);
+            display: block;
+        }
+
         /* Footer */
         .site-footer {
             background: var(--ink);
@@ -620,29 +897,6 @@
             flex-direction: column;
             gap: 12px;
             margin-bottom: 16px;
-        }
-
-        .field label {
-            display: block;
-            font-size: 0.84rem;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .field input {
-            width: 100%;
-            padding: 11px 13px;
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            background: var(--bg);
-            color: var(--ink);
-            font-family: inherit;
-            font-size: 0.92rem;
-        }
-
-        .field input:focus {
-            outline: 2px solid var(--accent);
-            outline-offset: 1px;
         }
 
         .modal-alert {
@@ -769,12 +1023,19 @@
 
         /* Responsive Breakpoints */
         @media (max-width: 1024px) {
-            .catalog-grid {
+            .catalog-grid,
+            .db-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+            .owners-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .fitting-layout {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 960px) {
             .desktop-nav,
             .header-controls .auth-box {
                 display: none;
@@ -807,7 +1068,10 @@
             .section {
                 padding: 44px 0;
             }
-            .catalog-grid {
+            .catalog-grid,
+            .owners-grid,
+            .db-grid,
+            .fields-grid {
                 grid-template-columns: 1fr;
             }
             .search-box {
@@ -831,8 +1095,20 @@
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
-                <a href="#top">Home</a>
-                <a href="#catalog">Catalog</a>
+                <a href="#catalog">Products</a>
+                <a href="#appointments">Appointments</a>
+                <div class="nav-dropdown" id="ownersDropdown">
+                    <button type="button" class="nav-drop-btn" id="ownersDropBtn" aria-expanded="false" aria-controls="ownersDropMenu">
+                        4 Owners ▾
+                    </button>
+                    <div class="nav-drop-menu" id="ownersDropMenu" role="menu">
+                        <a href="#owner-1">Drix Mendoza<span>Creative Direction</span></a>
+                        <a href="#owner-2">Camille Villanueva<span>Tailoring &amp; Fit</span></a>
+                        <a href="#owner-3">Rafaela Reyes<span>Sourcing &amp; Textiles</span></a>
+                        <a href="#owner-4">Paolo Navarro<span>Showroom &amp; Ops</span></a>
+                    </div>
+                </div>
+                <a href="#database-records">Database</a>
             </nav>
 
             <div class="header-controls">
@@ -852,8 +1128,18 @@
         </div>
 
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-            <a href="#top">Home</a>
-            <a href="#catalog">Catalog</a>
+            <a href="#catalog">Products</a>
+            <a href="#appointments">Appointments</a>
+            <div class="mobile-owners-group">
+                <div class="mobile-owners-title">4 Owners</div>
+                <div class="mobile-owners-links">
+                    <a href="#owner-1">Drix Mendoza · Creative Direction</a>
+                    <a href="#owner-2">Camille Villanueva · Tailoring &amp; Fit</a>
+                    <a href="#owner-3">Rafaela Reyes · Sourcing &amp; Textiles</a>
+                    <a href="#owner-4">Paolo Navarro · Showroom &amp; Ops</a>
+                </div>
+            </div>
+            <a href="#database-records">Database</a>
             <div class="mobile-auth" id="mobileAuth">
                 <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
                 <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
@@ -872,7 +1158,8 @@
                         crafted for clean proportions, breathable comfort, and lasting wear.
                     </p>
                     <div class="hero-actions">
-                        <a href="#catalog" class="btn-primary">View Catalog</a>
+                        <a href="#catalog" class="btn-primary">Browse Products</a>
+                        <a href="#appointments" class="btn-secondary">Appointments</a>
                     </div>
                     <div class="edition-bar">
                         <span id="editionLabel"><strong>Current Edit:</strong> Sand Linen &amp; Umber</span>
@@ -893,7 +1180,7 @@
             <div class="container">
                 <div class="section-top">
                     <div>
-                        <span class="kicker">Seasonal Selection</span>
+                        <span class="kicker">Products</span>
                         <h2>Curated Garments</h2>
                     </div>
                     <p>Choose a size (S, M, L, XL) on any garment card before adding to your bag.</p>
@@ -917,6 +1204,158 @@
                 </div>
 
                 <div class="catalog-grid" id="catalogGrid"></div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="appointments">
+            <div class="container fitting-layout">
+                <div class="panel-card">
+                    <span class="kicker">Appointments</span>
+                    <h3>Book a Fitting Session</h3>
+                    <form id="fittingForm">
+                        <div class="fields-grid">
+                            <div class="field">
+                                <label for="apptName">Client Name</label>
+                                <input type="text" id="apptName" placeholder="Marco Santos" required>
+                            </div>
+                            <div class="field">
+                                <label for="apptEmail">Email Address</label>
+                                <input type="email" id="apptEmail" placeholder="marco@example.com" required>
+                            </div>
+                            <div class="field">
+                                <label for="apptSize">Preferred Size</label>
+                                <select id="apptSize">
+                                    <option value="S">S</option>
+                                    <option value="M" selected>M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="apptGarment">Garment to Try</label>
+                                <select id="apptGarment">
+                                    <option value="Washed Linen Camp Shirt">Washed Linen Camp Shirt</option>
+                                    <option value="Structured Poplin Tee">Structured Poplin Tee</option>
+                                    <option value="Pleated Twill Trouser">Pleated Twill Trouser</option>
+                                    <option value="Tailored Linen Midi Skirt">Tailored Linen Midi Skirt</option>
+                                    <option value="Brushed Twill Overshirt">Brushed Twill Overshirt</option>
+                                    <option value="Fine-Gauge Knit Cardigan">Fine-Gauge Knit Cardigan</option>
+                                </select>
+                            </div>
+                            <div class="field">
+                                <label for="apptDate">Date</label>
+                                <input type="date" id="apptDate" required>
+                            </div>
+                            <div class="field">
+                                <label for="apptTime">Time Slot</label>
+                                <select id="apptTime">
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="01:30 PM">01:30 PM</option>
+                                    <option value="03:30 PM">03:30 PM</option>
+                                    <option value="05:00 PM">05:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Save Appointment</button>
+                        <p class="status-text" id="fittingStatus" aria-live="polite"></p>
+                    </form>
+                </div>
+
+                <div class="panel-card">
+                    <span class="kicker">Showroom Notes</span>
+                    <h3>How Database Sync Works</h3>
+                    <p style="color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 12px;">
+                        Member sign-ups save to <code>/users</code>, catalog pieces sync to
+                        <code>/products</code>, and fitting bookings save to <code>/appointments</code>
+                        in your Firebase Realtime Database[cite: 1, 3].
+                    </p>
+                    <p style="color: var(--ink-soft); font-size: 0.92rem;">
+                        Use <strong>Appointments</strong> or <strong>4 Owners</strong> in the navigation
+                        bar to jump directly to bookings or meet the founders.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="owners">
+            <div class="container">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">Leadership</span>
+                        <h2>4 Owners</h2>
+                    </div>
+                    <p>The four partners behind DRIX FASHION STYLE.</p>
+                </div>
+
+                <div class="owners-grid">
+                    <article class="owner-card" id="owner-1">
+                        <div class="owner-role">Owner 01 · Creative Direction</div>
+                        <h3>Drix Mendoza</h3>
+                        <p>Oversees seasonal edits, silhouettes, and brand identity.</p>
+                    </article>
+
+                    <article class="owner-card" id="owner-2">
+                        <div class="owner-role">Owner 02 · Tailoring &amp; Fit</div>
+                        <h3>Camille Villanueva</h3>
+                        <p>Leads pattern grading across S, M, L, and XL and private fittings.</p>
+                    </article>
+
+                    <article class="owner-card" id="owner-3">
+                        <div class="owner-role">Owner 03 · Sourcing &amp; Textiles</div>
+                        <h3>Rafaela Reyes</h3>
+                        <p>Curates breathable linen, cotton poplin, and brushed twill fabrics.</p>
+                    </article>
+
+                    <article class="owner-card" id="owner-4">
+                        <div class="owner-role">Owner 04 · Showroom &amp; Ops</div>
+                        <h3>Paolo Navarro</h3>
+                        <p>Manages Lapu-Lapu City showroom holds, appointments, and client care.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="database-records">
+            <div class="container">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">Firebase Realtime Database</span>
+                        <h2>Live Users, Products &amp; Appointments</h2>
+                    </div>
+                    <p>Synced live from your Realtime Database nodes[cite: 1, 3].</p>
+                </div>
+
+                <div class="db-grid">
+                    <div class="db-card">
+                        <div class="db-card-head">
+                            <h3>Users</h3>
+                            <span class="db-count" id="usersCount">0</span>
+                        </div>
+                        <div class="db-list" id="usersList">
+                            <p class="bag-entry-price">No users in database yet.</p>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-head">
+                            <h3>Products</h3>
+                            <span class="db-count" id="productsCount">0</span>
+                        </div>
+                        <div class="db-list" id="productsList">
+                            <p class="bag-entry-price">Loading products...</p>
+                        </div>
+                    </div>
+
+                    <div class="db-card">
+                        <div class="db-card-head">
+                            <h3>Appointments</h3>
+                            <span class="db-count" id="appointmentsCount">0</span>
+                        </div>
+                        <div class="db-list" id="appointmentsList">
+                            <p class="bag-entry-price">No fitting sessions booked yet.</p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -1002,67 +1441,10 @@
         </div>
     </aside>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-        import { getDatabase, ref, set, get, push } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyA9mIOW_wLqKx_6o3OntVxmNAkvoB08RxQ",
-            authDomain: "drix-fashion-style.firebaseapp.com",
-            databaseURL: "https://drix-fashion-style-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "drix-fashion-style",
-            storageBucket: "drix-fashion-style.firebasestorage.app",
-            messagingSenderId: "103721360728",
-            appId: "1:103721360728:web:72a3ef5908e0795993992d",
-            measurementId: "G-CRRTHZWNE8"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
-        function encodeEmailKey(email) {
-            return email.trim().toLowerCase().replace(/\./g, ",");
-        }
-
-        window.fbCreateUser = async function ({ name, email, password }) {
-            const key = encodeEmailKey(email);
-            const userRef = ref(db, `users/${key}`);
-            const snap = await get(userRef);
-            if (snap.exists()) {
-                return { ok: false, message: "An account with this email already exists." };
-            }
-            await set(userRef, {
-                name,
-                email: email.trim().toLowerCase(),
-                password,
-                createdAt: new Date().toISOString()
-            });
-            return { ok: true };
-        };
-
-        window.fbVerifyLogin = async function (email, password) {
-            const key = encodeEmailKey(email);
-            const snap = await get(ref(db, `users/${key}`));
-            if (!snap.exists()) return null;
-            const user = snap.val();
-            if (user.password !== password) return null;
-            return { name: user.name, email: user.email };
-        };
-
-        window.fbSaveBagHold = async function (holdPayload) {
-            const newHoldRef = push(ref(db, "bagHolds"));
-            await set(newHoldRef, {
-                ...holdPayload,
-                createdAt: new Date().toISOString()
-            });
-            return newHoldRef.key;
-        };
-    </script>
-
     <script>
         const SIZES = ["S", "M", "L", "XL"];
 
-        const GARMENTS = [
+        const INITIAL_GARMENTS = [
             {
                 id: "linen-camp",
                 name: "Washed Linen Camp Shirt",
@@ -1119,11 +1501,12 @@
             "<strong>Current Edit:</strong> Warm Oat &amp; Espresso"
         ];
 
+        let garments = [...INITIAL_GARMENTS];
         let activeFilter = "all";
         let searchTerm = "";
         let editionIndex = 0;
         let failedLogins = 0;
-        const selectedSizes = Object.fromEntries(GARMENTS.map((item) => [item.id, "M"]));
+        const selectedSizes = Object.fromEntries(INITIAL_GARMENTS.map((item) => [item.id, "M"]));
         let bag = JSON.parse(localStorage.getItem("drixFashionBag") || "[]");
 
         const catalogGrid = document.getElementById("catalogGrid");
@@ -1134,9 +1517,11 @@
         const bagScrim = document.getElementById("bagScrim");
         const mobileNav = document.getElementById("mobileNav");
         const menuToggleBtn = document.getElementById("menuToggleBtn");
+        const ownersDropdown = document.getElementById("ownersDropdown");
+        const ownersDropBtn = document.getElementById("ownersDropBtn");
 
         function formatPeso(value) {
-            return "₱" + value.toLocaleString("en-PH");
+            return "₱" + Number(value || 0).toLocaleString("en-PH");
         }
 
         function saveBag() {
@@ -1177,6 +1562,26 @@
             menuToggleBtn.setAttribute("aria-expanded", String(open));
         }
 
+        function setOwnersDropdown(open) {
+            ownersDropdown.classList.toggle("open", open);
+            ownersDropBtn.setAttribute("aria-expanded", String(open));
+        }
+
+        ownersDropBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            setOwnersDropdown(!ownersDropdown.classList.contains("open"));
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!ownersDropdown.contains(e.target)) {
+                setOwnersDropdown(false);
+            }
+        });
+
+        ownersDropdown.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => setOwnersDropdown(false));
+        });
+
         function renderAuth() {
             const session = readSession();
             const containers = [document.getElementById("desktopAuth"), document.getElementById("mobileAuth")];
@@ -1214,7 +1619,7 @@
         }
 
         function renderCatalog() {
-            const matches = GARMENTS.filter((item) => {
+            const matches = garments.filter((item) => {
                 const byCat = activeFilter === "all" || item.category === activeFilter;
                 const byText =
                     item.name.toLowerCase().includes(searchTerm) ||
@@ -1229,7 +1634,8 @@
 
             catalogGrid.innerHTML = matches
                 .map((item) => {
-                    const currentSize = selectedSizes[item.id] || "M";
+                    if (!selectedSizes[item.id]) selectedSizes[item.id] = "M";
+                    const currentSize = selectedSizes[item.id];
                     const sizeButtons = SIZES.map(
                         (sz) => `
                         <button
@@ -1298,8 +1704,91 @@
                 .join("");
         }
 
+        function renderDatabaseUsers(usersArr) {
+            const listEl = document.getElementById("usersList");
+            const countEl = document.getElementById("usersCount");
+            countEl.textContent = usersArr.length;
+
+            if (!usersArr.length) {
+                listEl.innerHTML = "<p class='bag-entry-price'>No users in database yet.</p>";
+                return;
+            }
+
+            listEl.innerHTML = usersArr
+                .map(
+                    (u) => `
+                <div class="db-row">
+                    <strong>${u.name || "Member"}</strong>
+                    <span>${u.email}</span>
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        function renderDatabaseProducts(productsArr) {
+            const listEl = document.getElementById("productsList");
+            const countEl = document.getElementById("productsCount");
+            countEl.textContent = productsArr.length;
+
+            if (!productsArr.length) {
+                listEl.innerHTML = "<p class='bag-entry-price'>No products in database.</p>";
+                return;
+            }
+
+            listEl.innerHTML = productsArr
+                .map(
+                    (p) => `
+                <div class="db-row">
+                    <strong>${p.name}</strong>
+                    <span>${p.category} · ${formatPeso(p.price)}</span>
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        function renderDatabaseAppointments(apptsArr) {
+            const listEl = document.getElementById("appointmentsList");
+            const countEl = document.getElementById("appointmentsCount");
+            countEl.textContent = apptsArr.length;
+
+            if (!apptsArr.length) {
+                listEl.innerHTML = "<p class='bag-entry-price'>No fitting sessions booked yet.</p>";
+                return;
+            }
+
+            listEl.innerHTML = apptsArr
+                .map(
+                    (a) => `
+                <div class="db-row">
+                    <strong>${a.clientName} (${a.size})</strong>
+                    <span>${a.garment}</span>
+                    <span>${a.date} · ${a.time}</span>
+                </div>
+            `
+                )
+                .join("");
+        }
+
+        window.onFirebaseUsersChange = function (usersArr) {
+            renderDatabaseUsers(usersArr);
+        };
+
+        window.onFirebaseProductsChange = function (productsArr) {
+            if (productsArr.length) {
+                garments = productsArr;
+                renderCatalog();
+            }
+            renderDatabaseProducts(productsArr);
+        };
+
+        window.onFirebaseAppointmentsChange = function (apptsArr) {
+            renderDatabaseAppointments(apptsArr);
+        };
+
         function addGarment(id) {
-            const garment = GARMENTS.find((g) => g.id === id);
+            const garment = garments.find((g) => g.id === id);
             if (!garment) return;
             const chosenSize = selectedSizes[id] || "M";
 
@@ -1423,6 +1912,32 @@
             closeModal("loginModal");
         });
 
+        document.getElementById("fittingForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const appointment = {
+                clientName: document.getElementById("apptName").value.trim(),
+                email: document.getElementById("apptEmail").value.trim().toLowerCase(),
+                size: document.getElementById("apptSize").value,
+                garment: document.getElementById("apptGarment").value,
+                date: document.getElementById("apptDate").value,
+                time: document.getElementById("apptTime").value
+            };
+
+            const statusEl = document.getElementById("fittingStatus");
+            if (window.fbSaveAppointment) {
+                try {
+                    await window.fbSaveAppointment(appointment);
+                    statusEl.textContent = `Fitting (${appointment.size}) saved to database for ${appointment.clientName} on ${appointment.date} at ${appointment.time}.`;
+                } catch (err) {
+                    statusEl.textContent = "Could not save fitting to Firebase. Check Realtime Database rules.";
+                    return;
+                }
+            } else {
+                statusEl.textContent = `Fitting (${appointment.size}) scheduled for ${appointment.clientName} on ${appointment.date} at ${appointment.time}.`;
+            }
+            e.target.reset();
+        });
+
         document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
             btn.addEventListener("click", () => {
                 document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => b.classList.remove("active"));
@@ -1526,6 +2041,112 @@
         renderAuth();
         renderCatalog();
         renderBag();
+        renderDatabaseProducts(INITIAL_GARMENTS);
+    </script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+        import {
+            getDatabase,
+            ref,
+            set,
+            get,
+            push,
+            onValue
+        } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyA9mIOW_wLqKx_6o3OntVxmNAkvoB08RxQ",
+            authDomain: "drix-fashion-style.firebaseapp.com",
+            databaseURL: "https://drix-fashion-style-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "drix-fashion-style",
+            storageBucket: "drix-fashion-style.firebasestorage.app",
+            messagingSenderId: "103721360728",
+            appId: "1:103721360728:web:72a3ef5908e0795993992d",
+            measurementId: "G-CRRTHZWNE8"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        function encodeEmailKey(email) {
+            return email.trim().toLowerCase().replace(/\./g, ",");
+        }
+
+        async function seedProductsIfEmpty() {
+            const productsRef = ref(db, "products");
+            const snap = await get(productsRef);
+            if (!snap.exists()) {
+                const mapObj = {};
+                INITIAL_GARMENTS.forEach((item) => {
+                    mapObj[item.id] = item;
+                });
+                await set(productsRef, mapObj);
+            }
+        }
+
+        window.fbCreateUser = async function ({ name, email, password }) {
+            const key = encodeEmailKey(email);
+            const userRef = ref(db, `users/${key}`);
+            const snap = await get(userRef);
+            if (snap.exists()) {
+                return { ok: false, message: "An account with this email already exists." };
+            }
+            await set(userRef, {
+                name,
+                email: email.trim().toLowerCase(),
+                password,
+                createdAt: new Date().toISOString()
+            });
+            return { ok: true };
+        };
+
+        window.fbVerifyLogin = async function (email, password) {
+            const key = encodeEmailKey(email);
+            const snap = await get(ref(db, `users/${key}`));
+            if (!snap.exists()) return null;
+            const user = snap.val();
+            if (user.password !== password) return null;
+            return { name: user.name, email: user.email };
+        };
+
+        window.fbSaveAppointment = async function (appointment) {
+            const apptRef = push(ref(db, "appointments"));
+            await set(apptRef, {
+                ...appointment,
+                createdAt: new Date().toISOString()
+            });
+            return apptRef.key;
+        };
+
+        window.fbSaveBagHold = async function (holdPayload) {
+            const newHoldRef = push(ref(db, "bagHolds"));
+            await set(newHoldRef, {
+                ...holdPayload,
+                createdAt: new Date().toISOString()
+            });
+            return newHoldRef.key;
+        };
+
+        onValue(ref(db, "users"), (snap) => {
+            const val = snap.val() || {};
+            window.onFirebaseUsersChange(Object.values(val));
+        });
+
+        onValue(ref(db, "products"), (snap) => {
+            const val = snap.val();
+            if (!val) return;
+            const arr = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
+            window.onFirebaseProductsChange(arr);
+        });
+
+        onValue(ref(db, "appointments"), (snap) => {
+            const val = snap.val() || {};
+            window.onFirebaseAppointmentsChange(Object.entries(val).map(([id, data]) => ({ id, ...data })));
+        });
+
+        seedProductsIfEmpty().catch(() => {});
     </script>
 </body>
 </html>
+```[cite: 1, 3]
