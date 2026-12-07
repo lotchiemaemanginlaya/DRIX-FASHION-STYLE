@@ -45,6 +45,10 @@
             letter-spacing: 0.01em;
         }
 
+        .is-hidden {
+            display: none !important;
+        }
+
         .container {
             max-width: 1200px;
             margin: 0 auto;
@@ -97,22 +101,28 @@
         .desktop-nav {
             display: flex;
             align-items: center;
-            gap: 26px;
+            gap: 24px;
         }
 
-        .desktop-nav a {
+        .desktop-nav a,
+        .nav-reveal-btn {
             text-decoration: none;
             color: var(--ink);
-            font-size: 0.88rem;
+            font-size: 0.85rem;
             font-weight: 600;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             padding: 4px 0;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            cursor: pointer;
             border-bottom: 2px solid transparent;
             transition: color 0.2s ease, border-color 0.2s ease;
         }
 
-        .desktop-nav a:hover {
+        .desktop-nav a:hover,
+        .nav-reveal-btn:hover {
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
@@ -236,16 +246,18 @@
             display: flex;
         }
 
-        .mobile-nav a {
+        .mobile-nav a,
+        .mobile-nav .nav-reveal-btn {
             text-decoration: none;
             color: var(--ink);
             font-size: 0.95rem;
             font-weight: 600;
             padding: 8px 0;
+            text-align: left;
             border-bottom: 1px solid var(--line);
         }
 
-        .mobile-nav a:last-child {
+        .mobile-nav a:last-of-type {
             border-bottom: none;
         }
 
@@ -936,9 +948,10 @@
 
             <nav class="desktop-nav" aria-label="Main navigation">
                 <a href="#catalog">Catalog</a>
-                <a href="#owners">4 Owners</a>
-                <a href="#house">The House</a>
-                <a href="#fitting">Fitting</a>
+                <a href="#owners" class="nav-extra-link is-hidden" data-section-link="owners">4 Owners</a>
+                <a href="#house" class="nav-extra-link is-hidden" data-section-link="house">The House</a>
+                <a href="#fitting" class="nav-extra-link is-hidden" data-section-link="fitting">Fitting</a>
+                <button type="button" class="nav-reveal-btn" id="toggleExtraSectionsBtn">Show More</button>
             </nav>
 
             <div class="header-controls">
@@ -959,9 +972,10 @@
 
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
             <a href="#catalog">Catalog</a>
-            <a href="#owners">4 Owners</a>
-            <a href="#house">The House</a>
-            <a href="#fitting">Fitting</a>
+            <a href="#owners" class="nav-extra-link is-hidden" data-section-link="owners">4 Owners</a>
+            <a href="#house" class="nav-extra-link is-hidden" data-section-link="house">The House</a>
+            <a href="#fitting" class="nav-extra-link is-hidden" data-section-link="fitting">Fitting</a>
+            <button type="button" class="nav-reveal-btn" id="mobileToggleExtraBtn">Show More Sections</button>
             <div class="mobile-auth" id="mobileAuth">
                 <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
                 <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
@@ -981,7 +995,7 @@
                     </p>
                     <div class="hero-actions">
                         <a href="#catalog" class="btn-primary">View Catalog</a>
-                        <a href="#fitting" class="btn-secondary">Schedule Fitting</a>
+                        <button type="button" class="btn-secondary" id="heroRevealBtn">Show Owners, House &amp; Fitting</button>
                     </div>
                     <div class="edition-bar">
                         <span id="editionLabel"><strong>Current Edit:</strong> Sand Linen &amp; Umber</span>
@@ -1029,7 +1043,7 @@
             </div>
         </section>
 
-        <section class="section section-alt" id="owners">
+        <section class="section section-alt is-hidden" id="owners" data-extra-section="owners">
             <div class="container">
                 <div class="section-top">
                     <div>
@@ -1091,7 +1105,7 @@
             </div>
         </section>
 
-        <section class="section" id="house">
+        <section class="section is-hidden" id="house" data-extra-section="house">
             <div class="container house-grid">
                 <div class="house-card">
                     <span class="kicker">The House</span>
@@ -1117,7 +1131,7 @@
             </div>
         </section>
 
-        <section class="section section-alt" id="fitting">
+        <section class="section section-alt is-hidden" id="fitting" data-extra-section="fitting">
             <div class="container">
                 <div class="section-top">
                     <div>
@@ -1306,6 +1320,7 @@
         let searchTerm = "";
         let editionIndex = 0;
         let failedLogins = 0;
+        let extraSectionsVisible = false;
         let bag = JSON.parse(localStorage.getItem("drixFashionBag") || "[]");
 
         const catalogGrid = document.getElementById("catalogGrid");
@@ -1316,6 +1331,9 @@
         const bagScrim = document.getElementById("bagScrim");
         const mobileNav = document.getElementById("mobileNav");
         const menuToggleBtn = document.getElementById("menuToggleBtn");
+        const toggleExtraSectionsBtn = document.getElementById("toggleExtraSectionsBtn");
+        const mobileToggleExtraBtn = document.getElementById("mobileToggleExtraBtn");
+        const heroRevealBtn = document.getElementById("heroRevealBtn");
 
         function formatPeso(value) {
             return "₱" + value.toLocaleString("en-PH");
@@ -1323,6 +1341,28 @@
 
         function saveBag() {
             localStorage.setItem("drixFashionBag", JSON.stringify(bag));
+        }
+
+        function syncExtraSectionsVisibility(targetId) {
+            document.querySelectorAll("[data-extra-section]").forEach((sec) => {
+                sec.classList.toggle("is-hidden", !extraSectionsVisible);
+            });
+            document.querySelectorAll(".nav-extra-link").forEach((link) => {
+                link.classList.toggle("is-hidden", !extraSectionsVisible);
+            });
+
+            toggleExtraSectionsBtn.textContent = extraSectionsVisible ? "Hide Sections" : "Show More";
+            mobileToggleExtraBtn.textContent = extraSectionsVisible ? "Hide Extra Sections" : "Show More Sections";
+            heroRevealBtn.textContent = extraSectionsVisible
+                ? "Hide Owners, House & Fitting"
+                : "Show Owners, House & Fitting";
+
+            if (extraSectionsVisible && targetId) {
+                const targetEl = document.getElementById(targetId);
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: "smooth" });
+                }
+            }
         }
 
         function readUsers() {
@@ -1487,11 +1527,35 @@
             bagScrim.classList.remove("open");
         }
 
+        toggleExtraSectionsBtn.addEventListener("click", () => {
+            extraSectionsVisible = !extraSectionsVisible;
+            syncExtraSectionsVisibility(extraSectionsVisible ? "owners" : null);
+        });
+
+        mobileToggleExtraBtn.addEventListener("click", () => {
+            extraSectionsVisible = !extraSectionsVisible;
+            setMobileMenu(false);
+            syncExtraSectionsVisibility(extraSectionsVisible ? "owners" : null);
+        });
+
+        heroRevealBtn.addEventListener("click", () => {
+            extraSectionsVisible = !extraSectionsVisible;
+            syncExtraSectionsVisibility(extraSectionsVisible ? "owners" : null);
+        });
+
+        document.querySelectorAll("[data-section-link]").forEach((link) => {
+            link.addEventListener("click", () => {
+                extraSectionsVisible = true;
+                syncExtraSectionsVisibility(null);
+                setMobileMenu(false);
+            });
+        });
+
         menuToggleBtn.addEventListener("click", () => {
             setMobileMenu(!mobileNav.classList.contains("open"));
         });
 
-        mobileNav.querySelectorAll("a").forEach((link) => {
+        mobileNav.querySelectorAll("a:not([data-section-link])").forEach((link) => {
             link.addEventListener("click", () => setMobileMenu(false));
         });
 
