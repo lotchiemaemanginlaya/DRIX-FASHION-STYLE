@@ -96,12 +96,14 @@
         .desktop-nav {
             display: flex;
             align-items: center;
-            gap: 22px;
+            gap: 24px;
         }
 
-        .desktop-nav > a {
-            text-decoration: none;
+        .nav-tab-btn {
+            background: transparent;
+            border: none;
             color: var(--ink);
+            font-family: inherit;
             font-size: 0.84rem;
             font-weight: 600;
             letter-spacing: 0.04em;
@@ -109,10 +111,12 @@
             padding: 4px 0;
             border-bottom: 2px solid transparent;
             transition: color 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
             white-space: nowrap;
         }
 
-        .desktop-nav > a:hover {
+        .nav-tab-btn:hover,
+        .nav-tab-btn.active {
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
@@ -140,7 +144,8 @@
         }
 
         .nav-drop-btn:hover,
-        .nav-dropdown.open .nav-drop-btn {
+        .nav-dropdown.open .nav-drop-btn,
+        .nav-drop-btn.active {
             color: var(--accent);
             border-bottom-color: var(--accent);
         }
@@ -163,23 +168,27 @@
             display: block;
         }
 
-        .nav-drop-menu a {
-            display: block;
-            text-decoration: none;
+        .nav-drop-menu button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
             color: var(--ink);
+            font-family: inherit;
             font-size: 0.86rem;
             font-weight: 500;
             padding: 8px 12px;
             border-radius: 8px;
+            cursor: pointer;
         }
 
-        .nav-drop-menu a span {
+        .nav-drop-menu button span {
             display: block;
             font-size: 0.75rem;
             color: var(--ink-soft);
         }
 
-        .nav-drop-menu a:hover {
+        .nav-drop-menu button:hover {
             background: var(--surface-alt);
             color: var(--accent);
         }
@@ -303,13 +312,18 @@
             display: flex;
         }
 
-        .mobile-nav > a {
-            text-decoration: none;
+        .mobile-nav > button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            font-family: inherit;
             color: var(--ink);
             font-size: 0.95rem;
             font-weight: 600;
             padding: 8px 0;
             border-bottom: 1px solid var(--line);
+            cursor: pointer;
         }
 
         .mobile-owners-group {
@@ -333,11 +347,16 @@
             padding-left: 8px;
         }
 
-        .mobile-owners-links a {
-            text-decoration: none;
+        .mobile-owners-links button {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            font-family: inherit;
             color: var(--ink);
             font-size: 0.9rem;
             padding: 4px 0;
+            cursor: pointer;
         }
 
         .mobile-auth {
@@ -347,7 +366,16 @@
             padding-top: 8px;
         }
 
-        /* Hero Section */
+        /* Page Views */
+        .page-view {
+            display: none;
+        }
+
+        .page-view.active {
+            display: block;
+        }
+
+        /* Hero Section (Products Page) */
         .hero {
             padding: 52px 0 44px;
             border-bottom: 1px solid var(--line);
@@ -460,11 +488,6 @@
         /* Sections */
         .section {
             padding: 60px 0;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .section-alt {
-            background: var(--surface-alt);
         }
 
         .section-top {
@@ -477,7 +500,7 @@
         }
 
         .section-top h2 {
-            font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+            font-size: clamp(2rem, 3.4vw, 2.75rem);
             font-weight: 600;
             line-height: 1.15;
         }
@@ -666,7 +689,7 @@
             background: var(--accent);
         }
 
-        /* Fitting Booking & Owners */
+        /* Appointments Page */
         .fitting-layout {
             display: grid;
             grid-template-columns: 1.15fr 0.85fr;
@@ -727,18 +750,24 @@
             color: var(--accent);
         }
 
+        /* 4 Owners Page */
         .owners-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
         }
 
         .owner-card {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: 20px;
+            padding: 24px;
             box-shadow: var(--shadow);
+        }
+
+        .owner-card.focused {
+            border-color: var(--accent);
+            box-shadow: 0 12px 28px rgba(124, 63, 40, 0.14);
         }
 
         .owner-role {
@@ -751,80 +780,14 @@
         }
 
         .owner-card h3 {
-            font-size: 1.35rem;
+            font-size: 1.45rem;
             font-weight: 600;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
         }
 
         .owner-card p {
-            font-size: 0.88rem;
+            font-size: 0.92rem;
             color: var(--ink-soft);
-        }
-
-        /* Live Database Records */
-        .db-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .db-card {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 20px;
-            box-shadow: var(--shadow);
-        }
-
-        .db-card-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            padding-bottom: 10px;
-            margin-bottom: 12px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .db-card-head h3 {
-            font-size: 1.35rem;
-            font-weight: 600;
-        }
-
-        .db-count {
-            font-size: 0.76rem;
-            font-weight: 700;
-            background: var(--surface-alt);
-            color: var(--accent);
-            padding: 3px 9px;
-            border-radius: 999px;
-        }
-
-        .db-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            max-height: 280px;
-            overflow-y: auto;
-        }
-
-        .db-row {
-            background: var(--bg);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-md);
-            padding: 10px 12px;
-            font-size: 0.84rem;
-        }
-
-        .db-row strong {
-            display: block;
-            color: var(--ink);
-            font-size: 0.9rem;
-        }
-
-        .db-row span {
-            color: var(--ink-soft);
-            display: block;
         }
 
         /* Footer */
@@ -1023,11 +986,7 @@
 
         /* Responsive Breakpoints */
         @media (max-width: 1024px) {
-            .catalog-grid,
-            .db-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .owners-grid {
+            .catalog-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
             .fitting-layout {
@@ -1070,7 +1029,6 @@
             }
             .catalog-grid,
             .owners-grid,
-            .db-grid,
             .fields-grid {
                 grid-template-columns: 1fr;
             }
@@ -1089,26 +1047,25 @@
 
     <header class="site-header">
         <div class="header-inner">
-            <a href="#top" class="brand">
+            <a href="#top" class="brand" data-page="products">
                 <span class="brand-mark" aria-hidden="true"></span>
                 <span class="brand-name">DRIX FASHION STYLE</span>
             </a>
 
             <nav class="desktop-nav" aria-label="Main navigation">
-                <a href="#catalog">Products</a>
-                <a href="#appointments">Appointments</a>
+                <button type="button" class="nav-tab-btn active" data-page="products">Products</button>
+                <button type="button" class="nav-tab-btn" data-page="appointments">Appointments</button>
                 <div class="nav-dropdown" id="ownersDropdown">
                     <button type="button" class="nav-drop-btn" id="ownersDropBtn" aria-expanded="false" aria-controls="ownersDropMenu">
                         4 Owners ▾
                     </button>
                     <div class="nav-drop-menu" id="ownersDropMenu" role="menu">
-                        <a href="#owner-1">Drix Mendoza<span>Creative Direction</span></a>
-                        <a href="#owner-2">Camille Villanueva<span>Tailoring &amp; Fit</span></a>
-                        <a href="#owner-3">Rafaela Reyes<span>Sourcing &amp; Textiles</span></a>
-                        <a href="#owner-4">Paolo Navarro<span>Showroom &amp; Ops</span></a>
+                        <button type="button" data-owner="owner-1">Drix Mendoza<span>Creative Direction</span></button>
+                        <button type="button" data-owner="owner-2">Camille Villanueva<span>Tailoring &amp; Fit</span></button>
+                        <button type="button" data-owner="owner-3">Rafaela Reyes<span>Sourcing &amp; Textiles</span></button>
+                        <button type="button" data-owner="owner-4">Paolo Navarro<span>Showroom &amp; Ops</span></button>
                     </div>
                 </div>
-                <a href="#database-records">Database</a>
             </nav>
 
             <div class="header-controls">
@@ -1128,18 +1085,17 @@
         </div>
 
         <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-            <a href="#catalog">Products</a>
-            <a href="#appointments">Appointments</a>
+            <button type="button" data-page="products">Products</button>
+            <button type="button" data-page="appointments">Appointments</button>
             <div class="mobile-owners-group">
                 <div class="mobile-owners-title">4 Owners</div>
                 <div class="mobile-owners-links">
-                    <a href="#owner-1">Drix Mendoza · Creative Direction</a>
-                    <a href="#owner-2">Camille Villanueva · Tailoring &amp; Fit</a>
-                    <a href="#owner-3">Rafaela Reyes · Sourcing &amp; Textiles</a>
-                    <a href="#owner-4">Paolo Navarro · Showroom &amp; Ops</a>
+                    <button type="button" data-owner="owner-1">Drix Mendoza · Creative Direction</button>
+                    <button type="button" data-owner="owner-2">Camille Villanueva · Tailoring &amp; Fit</button>
+                    <button type="button" data-owner="owner-3">Rafaela Reyes · Sourcing &amp; Textiles</button>
+                    <button type="button" data-owner="owner-4">Paolo Navarro · Showroom &amp; Ops</button>
                 </div>
             </div>
-            <a href="#database-records">Database</a>
             <div class="mobile-auth" id="mobileAuth">
                 <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
                 <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
@@ -1148,216 +1104,186 @@
     </header>
 
     <main id="top">
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-copy">
-                    <span class="kicker">DRIX FASHION STYLE · Lapu-Lapu City</span>
-                    <h1>Structured ease for everyday dressing.</h1>
-                    <p>
-                        Refined linen shirts, tailored trousers, and transitional layers
-                        crafted for clean proportions, breathable comfort, and lasting wear.
-                    </p>
-                    <div class="hero-actions">
-                        <a href="#catalog" class="btn-primary">Browse Products</a>
-                        <a href="#appointments" class="btn-secondary">Appointments</a>
-                    </div>
-                    <div class="edition-bar">
-                        <span id="editionLabel"><strong>Current Edit:</strong> Sand Linen &amp; Umber</span>
-                        <button type="button" class="filter-btn" id="switchEditBtn">Next Edit</button>
-                    </div>
-                </div>
-
-                <div class="hero-visual">
-                    <img
-                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900"
-                        alt="DRIX FASHION STYLE editorial look"
-                    >
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="catalog">
-            <div class="container">
-                <div class="section-top">
-                    <div>
-                        <span class="kicker">Products</span>
-                        <h2>Curated Garments</h2>
-                    </div>
-                    <p>Choose a size (S, M, L, XL) on any garment card before adding to your bag.</p>
-                </div>
-
-                <div class="catalog-bar">
-                    <div class="category-group" role="group" aria-label="Garment categories">
-                        <button type="button" class="filter-btn active" data-filter="all">All Pieces</button>
-                        <button type="button" class="filter-btn" data-filter="tops">Shirts &amp; Tops</button>
-                        <button type="button" class="filter-btn" data-filter="bottoms">Trousers &amp; Skirts</button>
-                        <button type="button" class="filter-btn" data-filter="layers">Outerwear &amp; Knits</button>
-                    </div>
-
-                    <input
-                        type="search"
-                        id="catalogSearch"
-                        class="search-box"
-                        placeholder="Search garments..."
-                        aria-label="Search garments"
-                    >
-                </div>
-
-                <div class="catalog-grid" id="catalogGrid"></div>
-            </div>
-        </section>
-
-        <section class="section section-alt" id="appointments">
-            <div class="container fitting-layout">
-                <div class="panel-card">
-                    <span class="kicker">Appointments</span>
-                    <h3>Book a Fitting Session</h3>
-                    <form id="fittingForm">
-                        <div class="fields-grid">
-                            <div class="field">
-                                <label for="apptName">Client Name</label>
-                                <input type="text" id="apptName" placeholder="Marco Santos" required>
-                            </div>
-                            <div class="field">
-                                <label for="apptEmail">Email Address</label>
-                                <input type="email" id="apptEmail" placeholder="marco@example.com" required>
-                            </div>
-                            <div class="field">
-                                <label for="apptSize">Preferred Size</label>
-                                <select id="apptSize">
-                                    <option value="S">S</option>
-                                    <option value="M" selected>M</option>
-                                    <option value="L">L</option>
-                                    <option value="XL">XL</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="apptGarment">Garment to Try</label>
-                                <select id="apptGarment">
-                                    <option value="Washed Linen Camp Shirt">Washed Linen Camp Shirt</option>
-                                    <option value="Structured Poplin Tee">Structured Poplin Tee</option>
-                                    <option value="Pleated Twill Trouser">Pleated Twill Trouser</option>
-                                    <option value="Tailored Linen Midi Skirt">Tailored Linen Midi Skirt</option>
-                                    <option value="Brushed Twill Overshirt">Brushed Twill Overshirt</option>
-                                    <option value="Fine-Gauge Knit Cardigan">Fine-Gauge Knit Cardigan</option>
-                                </select>
-                            </div>
-                            <div class="field">
-                                <label for="apptDate">Date</label>
-                                <input type="date" id="apptDate" required>
-                            </div>
-                            <div class="field">
-                                <label for="apptTime">Time Slot</label>
-                                <select id="apptTime">
-                                    <option value="11:00 AM">11:00 AM</option>
-                                    <option value="01:30 PM">01:30 PM</option>
-                                    <option value="03:30 PM">03:30 PM</option>
-                                    <option value="05:00 PM">05:00 PM</option>
-                                </select>
-                            </div>
+        <!-- Products Page -->
+        <div class="page-view active" id="page-products">
+            <section class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-copy">
+                        <span class="kicker">DRIX FASHION STYLE · Lapu-Lapu City</span>
+                        <h1>Structured ease for everyday dressing.</h1>
+                        <p>
+                            Refined linen shirts, tailored trousers, and transitional layers
+                            crafted for clean proportions, breathable comfort, and lasting wear.
+                        </p>
+                        <div class="hero-actions">
+                            <a href="#catalog-grid-section" class="btn-primary">Shop Products</a>
+                            <button type="button" class="btn-secondary" data-page="appointments">Book Appointment</button>
                         </div>
-                        <button type="submit" class="btn-primary">Save Appointment</button>
-                        <p class="status-text" id="fittingStatus" aria-live="polite"></p>
-                    </form>
-                </div>
-
-                <div class="panel-card">
-                    <span class="kicker">Showroom Notes</span>
-                    <h3>How Database Sync Works</h3>
-                    <p style="color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 12px;">
-                        Member sign-ups save to <code>/users</code>, catalog pieces sync to
-                        <code>/products</code>, and fitting bookings save to <code>/appointments</code>
-                        in your Firebase Realtime Database[cite: 1, 3].
-                    </p>
-                    <p style="color: var(--ink-soft); font-size: 0.92rem;">
-                        Use <strong>Appointments</strong> or <strong>4 Owners</strong> in the navigation
-                        bar to jump directly to bookings or meet the founders.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="owners">
-            <div class="container">
-                <div class="section-top">
-                    <div>
-                        <span class="kicker">Leadership</span>
-                        <h2>4 Owners</h2>
-                    </div>
-                    <p>The four partners behind DRIX FASHION STYLE.</p>
-                </div>
-
-                <div class="owners-grid">
-                    <article class="owner-card" id="owner-1">
-                        <div class="owner-role">Owner 01 · Creative Direction</div>
-                        <h3>Drix Mendoza</h3>
-                        <p>Oversees seasonal edits, silhouettes, and brand identity.</p>
-                    </article>
-
-                    <article class="owner-card" id="owner-2">
-                        <div class="owner-role">Owner 02 · Tailoring &amp; Fit</div>
-                        <h3>Camille Villanueva</h3>
-                        <p>Leads pattern grading across S, M, L, and XL and private fittings.</p>
-                    </article>
-
-                    <article class="owner-card" id="owner-3">
-                        <div class="owner-role">Owner 03 · Sourcing &amp; Textiles</div>
-                        <h3>Rafaela Reyes</h3>
-                        <p>Curates breathable linen, cotton poplin, and brushed twill fabrics.</p>
-                    </article>
-
-                    <article class="owner-card" id="owner-4">
-                        <div class="owner-role">Owner 04 · Showroom &amp; Ops</div>
-                        <h3>Paolo Navarro</h3>
-                        <p>Manages Lapu-Lapu City showroom holds, appointments, and client care.</p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-alt" id="database-records">
-            <div class="container">
-                <div class="section-top">
-                    <div>
-                        <span class="kicker">Firebase Realtime Database</span>
-                        <h2>Live Users, Products &amp; Appointments</h2>
-                    </div>
-                    <p>Synced live from your Realtime Database nodes[cite: 1, 3].</p>
-                </div>
-
-                <div class="db-grid">
-                    <div class="db-card">
-                        <div class="db-card-head">
-                            <h3>Users</h3>
-                            <span class="db-count" id="usersCount">0</span>
-                        </div>
-                        <div class="db-list" id="usersList">
-                            <p class="bag-entry-price">No users in database yet.</p>
+                        <div class="edition-bar">
+                            <span id="editionLabel"><strong>Current Edit:</strong> Sand Linen &amp; Umber</span>
+                            <button type="button" class="filter-btn" id="switchEditBtn">Next Edit</button>
                         </div>
                     </div>
 
-                    <div class="db-card">
-                        <div class="db-card-head">
-                            <h3>Products</h3>
-                            <span class="db-count" id="productsCount">0</span>
+                    <div class="hero-visual">
+                        <img
+                            src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900"
+                            alt="DRIX FASHION STYLE editorial look"
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="catalog-grid-section">
+                <div class="container">
+                    <div class="section-top">
+                        <div>
+                            <span class="kicker">Products</span>
+                            <h2>Curated Garments</h2>
                         </div>
-                        <div class="db-list" id="productsList">
-                            <p class="bag-entry-price">Loading products...</p>
-                        </div>
+                        <p>Choose a size (S, M, L, XL) on any garment card before adding to your bag.</p>
                     </div>
 
-                    <div class="db-card">
-                        <div class="db-card-head">
-                            <h3>Appointments</h3>
-                            <span class="db-count" id="appointmentsCount">0</span>
+                    <div class="catalog-bar">
+                        <div class="category-group" role="group" aria-label="Garment categories">
+                            <button type="button" class="filter-btn active" data-filter="all">All Pieces</button>
+                            <button type="button" class="filter-btn" data-filter="tops">Shirts &amp; Tops</button>
+                            <button type="button" class="filter-btn" data-filter="bottoms">Trousers &amp; Skirts</button>
+                            <button type="button" class="filter-btn" data-filter="layers">Outerwear &amp; Knits</button>
                         </div>
-                        <div class="db-list" id="appointmentsList">
-                            <p class="bag-entry-price">No fitting sessions booked yet.</p>
+
+                        <input
+                            type="search"
+                            id="catalogSearch"
+                            class="search-box"
+                            placeholder="Search garments..."
+                            aria-label="Search garments"
+                        >
+                    </div>
+
+                    <div class="catalog-grid" id="catalogGrid"></div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Appointments Page -->
+        <div class="page-view" id="page-appointments">
+            <section class="section">
+                <div class="container">
+                    <div class="section-top">
+                        <div>
+                            <span class="kicker">Appointments</span>
+                            <h2>Private &amp; Showroom Fittings</h2>
+                        </div>
+                        <p>Reserve a fitting slot in Lapu-Lapu City for your preferred garment and size.</p>
+                    </div>
+
+                    <div class="fitting-layout">
+                        <div class="panel-card">
+                            <h3>Book a Fitting Session</h3>
+                            <form id="fittingForm">
+                                <div class="fields-grid">
+                                    <div class="field">
+                                        <label for="apptName">Client Name</label>
+                                        <input type="text" id="apptName" placeholder="Marco Santos" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="apptEmail">Email Address</label>
+                                        <input type="email" id="apptEmail" placeholder="marco@example.com" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="apptSize">Preferred Size</label>
+                                        <select id="apptSize">
+                                            <option value="S">S</option>
+                                            <option value="M" selected>M</option>
+                                            <option value="L">L</option>
+                                            <option value="XL">XL</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="apptGarment">Garment to Try</label>
+                                        <select id="apptGarment">
+                                            <option value="Washed Linen Camp Shirt">Washed Linen Camp Shirt</option>
+                                            <option value="Structured Poplin Tee">Structured Poplin Tee</option>
+                                            <option value="Pleated Twill Trouser">Pleated Twill Trouser</option>
+                                            <option value="Tailored Linen Midi Skirt">Tailored Linen Midi Skirt</option>
+                                            <option value="Brushed Twill Overshirt">Brushed Twill Overshirt</option>
+                                            <option value="Fine-Gauge Knit Cardigan">Fine-Gauge Knit Cardigan</option>
+                                        </select>
+                                    </div>
+                                    <div class="field">
+                                        <label for="apptDate">Date</label>
+                                        <input type="date" id="apptDate" required>
+                                    </div>
+                                    <div class="field">
+                                        <label for="apptTime">Time Slot</label>
+                                        <select id="apptTime">
+                                            <option value="11:00 AM">11:00 AM</option>
+                                            <option value="01:30 PM">01:30 PM</option>
+                                            <option value="03:30 PM">03:30 PM</option>
+                                            <option value="05:00 PM">05:00 PM</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn-primary">Save Appointment</button>
+                                <p class="status-text" id="fittingStatus" aria-live="polite"></p>
+                            </form>
+                        </div>
+
+                        <div class="panel-card">
+                            <h3>Showroom Details</h3>
+                            <p style="color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 12px;">
+                                Fittings run Tuesday through Sunday from 11:00 AM to 6:00 PM in Lapu-Lapu City.
+                            </p>
+                            <p style="color: var(--ink-soft); font-size: 0.92rem;">
+                                Each session includes sizing guidance across S, M, L, and XL and garment steaming prior to arrival.
+                            </p>
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
+        </div>
+
+        <!-- 4 Owners Page -->
+        <div class="page-view" id="page-owners">
+            <section class="section">
+                <div class="container">
+                    <div class="section-top">
+                        <div>
+                            <span class="kicker">Leadership</span>
+                            <h2>4 Owners</h2>
+                        </div>
+                        <p>The four founders guiding DRIX FASHION STYLE.</p>
+                    </div>
+
+                    <div class="owners-grid">
+                        <article class="owner-card" id="owner-1">
+                            <div class="owner-role">Owner 01 · Creative Direction</div>
+                            <h3>Drix Mendoza</h3>
+                            <p>Oversees seasonal edits, silhouettes, and brand identity for DRIX FASHION STYLE.</p>
+                        </article>
+
+                        <article class="owner-card" id="owner-2">
+                            <div class="owner-role">Owner 02 · Tailoring &amp; Fit</div>
+                            <h3>Camille Villanueva</h3>
+                            <p>Leads pattern grading across S, M, L, and XL and one-on-one client fittings.</p>
+                        </article>
+
+                        <article class="owner-card" id="owner-3">
+                            <div class="owner-role">Owner 03 · Sourcing &amp; Textiles</div>
+                            <h3>Rafaela Reyes</h3>
+                            <p>Curates breathable linen, structured cotton poplin, and brushed twill fabrics.</p>
+                        </article>
+
+                        <article class="owner-card" id="owner-4">
+                            <div class="owner-role">Owner 04 · Showroom &amp; Ops</div>
+                            <h3>Paolo Navarro</h3>
+                            <p>Manages Lapu-Lapu City showroom holds, appointments, and client care.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -1567,6 +1493,42 @@
             ownersDropBtn.setAttribute("aria-expanded", String(open));
         }
 
+        function showPage(pageName, focusOwnerId) {
+            const validPages = ["products", "appointments", "owners"];
+            const targetPage = validPages.includes(pageName) ? pageName : "products";
+
+            document.querySelectorAll(".page-view").forEach((view) => {
+                view.classList.toggle("active", view.id === `page-${targetPage}`);
+            });
+
+            document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.page === targetPage);
+            });
+
+            ownersDropBtn.classList.toggle("active", targetPage === "owners");
+
+            document.querySelectorAll(".owner-card").forEach((card) => {
+                card.classList.toggle("focused", Boolean(focusOwnerId && card.id === focusOwnerId));
+            });
+
+            setOwnersDropdown(false);
+            setMobileMenu(false);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        document.querySelectorAll("[data-page]").forEach((el) => {
+            el.addEventListener("click", (e) => {
+                if (el.tagName === "A") e.preventDefault();
+                showPage(el.dataset.page);
+            });
+        });
+
+        document.querySelectorAll("[data-owner]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                showPage("owners", btn.dataset.owner);
+            });
+        });
+
         ownersDropBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             setOwnersDropdown(!ownersDropdown.classList.contains("open"));
@@ -1576,10 +1538,6 @@
             if (!ownersDropdown.contains(e.target)) {
                 setOwnersDropdown(false);
             }
-        });
-
-        ownersDropdown.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => setOwnersDropdown(false));
         });
 
         function renderAuth() {
@@ -1704,87 +1662,11 @@
                 .join("");
         }
 
-        function renderDatabaseUsers(usersArr) {
-            const listEl = document.getElementById("usersList");
-            const countEl = document.getElementById("usersCount");
-            countEl.textContent = usersArr.length;
-
-            if (!usersArr.length) {
-                listEl.innerHTML = "<p class='bag-entry-price'>No users in database yet.</p>";
-                return;
-            }
-
-            listEl.innerHTML = usersArr
-                .map(
-                    (u) => `
-                <div class="db-row">
-                    <strong>${u.name || "Member"}</strong>
-                    <span>${u.email}</span>
-                </div>
-            `
-                )
-                .join("");
-        }
-
-        function renderDatabaseProducts(productsArr) {
-            const listEl = document.getElementById("productsList");
-            const countEl = document.getElementById("productsCount");
-            countEl.textContent = productsArr.length;
-
-            if (!productsArr.length) {
-                listEl.innerHTML = "<p class='bag-entry-price'>No products in database.</p>";
-                return;
-            }
-
-            listEl.innerHTML = productsArr
-                .map(
-                    (p) => `
-                <div class="db-row">
-                    <strong>${p.name}</strong>
-                    <span>${p.category} · ${formatPeso(p.price)}</span>
-                </div>
-            `
-                )
-                .join("");
-        }
-
-        function renderDatabaseAppointments(apptsArr) {
-            const listEl = document.getElementById("appointmentsList");
-            const countEl = document.getElementById("appointmentsCount");
-            countEl.textContent = apptsArr.length;
-
-            if (!apptsArr.length) {
-                listEl.innerHTML = "<p class='bag-entry-price'>No fitting sessions booked yet.</p>";
-                return;
-            }
-
-            listEl.innerHTML = apptsArr
-                .map(
-                    (a) => `
-                <div class="db-row">
-                    <strong>${a.clientName} (${a.size})</strong>
-                    <span>${a.garment}</span>
-                    <span>${a.date} · ${a.time}</span>
-                </div>
-            `
-                )
-                .join("");
-        }
-
-        window.onFirebaseUsersChange = function (usersArr) {
-            renderDatabaseUsers(usersArr);
-        };
-
         window.onFirebaseProductsChange = function (productsArr) {
             if (productsArr.length) {
                 garments = productsArr;
                 renderCatalog();
             }
-            renderDatabaseProducts(productsArr);
-        };
-
-        window.onFirebaseAppointmentsChange = function (apptsArr) {
-            renderDatabaseAppointments(apptsArr);
         };
 
         function addGarment(id) {
@@ -1823,10 +1705,6 @@
 
         menuToggleBtn.addEventListener("click", () => {
             setMobileMenu(!mobileNav.classList.contains("open"));
-        });
-
-        mobileNav.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => setMobileMenu(false));
         });
 
         document.querySelectorAll("[data-close-auth]").forEach((btn) => {
@@ -1927,9 +1805,9 @@
             if (window.fbSaveAppointment) {
                 try {
                     await window.fbSaveAppointment(appointment);
-                    statusEl.textContent = `Fitting (${appointment.size}) saved to database for ${appointment.clientName} on ${appointment.date} at ${appointment.time}.`;
+                    statusEl.textContent = `Fitting (${appointment.size}) saved for ${appointment.clientName} on ${appointment.date} at ${appointment.time}.`;
                 } catch (err) {
-                    statusEl.textContent = "Could not save fitting to Firebase. Check Realtime Database rules.";
+                    statusEl.textContent = "Could not save fitting. Check Realtime Database rules.";
                     return;
                 }
             } else {
@@ -2041,7 +1919,6 @@
         renderAuth();
         renderCatalog();
         renderBag();
-        renderDatabaseProducts(INITIAL_GARMENTS);
     </script>
 
     <script type="module">
@@ -2128,21 +2005,11 @@
             return newHoldRef.key;
         };
 
-        onValue(ref(db, "users"), (snap) => {
-            const val = snap.val() || {};
-            window.onFirebaseUsersChange(Object.values(val));
-        });
-
         onValue(ref(db, "products"), (snap) => {
             const val = snap.val();
             if (!val) return;
             const arr = Array.isArray(val) ? val.filter(Boolean) : Object.values(val);
             window.onFirebaseProductsChange(arr);
-        });
-
-        onValue(ref(db, "appointments"), (snap) => {
-            const val = snap.val() || {};
-            window.onFirebaseAppointmentsChange(Object.entries(val).map(([id, data]) => ({ id, ...data })));
         });
 
         seedProductsIfEmpty().catch(() => {});
