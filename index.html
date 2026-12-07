@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DRIX FASHION STYLE — Everyday &amp; Resort Clothing</title>
+    <title>DRIX FASHION STYLE — Tailored &amp; Resort Apparel</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
         :root {
-            --bg: #f6f1ea;
-            --surface: #fffdf9;
-            --ink: #231712;
-            --clay: #5c3a28;
-            --rust: #b85d3b;
-            --rust-dark: #944528;
-            --sand: #e7ddd0;
-            --muted: #695a50;
-            --line: #dfd3c3;
-            --radius-lg: 18px;
-            --radius-md: 11px;
+            --bg: #f4f1ec;
+            --surface: #fcfbf9;
+            --surface-alt: #ebe5dc;
+            --ink: #1b1815;
+            --ink-soft: #59524a;
+            --accent: #7c3f28;
+            --accent-hover: #5e2e1c;
+            --gold: #9b7a4b;
+            --line: #dcd4c8;
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --shadow: 0 10px 30px rgba(27, 24, 21, 0.05);
         }
 
         * {
@@ -27,970 +28,1159 @@
             padding: 0;
         }
 
-        html,
-        body {
-            height: 100%;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg);
             color: var(--ink);
-            line-height: 1.45;
-            height: 100dvh;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Top Bar */
-        .topbar {
-            flex-shrink: 0;
-            background: var(--bg);
-            border-bottom: 1px solid var(--line);
-            z-index: 40;
+        h1, h2, h3, .brand-name {
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 0.01em;
         }
 
-        .topbar-inner {
-            max-width: 1240px;
+        .container {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 11px 22px;
+            padding: 0 24px;
+        }
+
+        /* Header & Navigation */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(252, 251, 249, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 14px 24px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
+            gap: 16px;
         }
 
         .brand {
-            font-family: 'Fraunces', serif;
-            font-size: 1.28rem;
-            font-weight: 700;
-            color: var(--ink);
             text-decoration: none;
+            color: var(--ink);
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
-        .brand-dot {
+        .brand-mark {
             width: 10px;
             height: 10px;
-            border-radius: 50%;
-            background: var(--rust);
+            background: var(--accent);
+            transform: rotate(45deg);
             display: inline-block;
         }
 
-        .nav-tabs {
+        .brand-name {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+        }
+
+        .desktop-nav {
             display: flex;
-            list-style: none;
-            gap: 6px;
+            align-items: center;
+            gap: 26px;
         }
 
-        .nav-tab {
-            background: transparent;
-            border: 1px solid transparent;
-            border-radius: 999px;
-            padding: 6px 13px;
-            font-family: inherit;
-            font-size: 0.86rem;
-            font-weight: 600;
+        .desktop-nav a {
+            text-decoration: none;
             color: var(--ink);
-            cursor: pointer;
+            font-size: 0.88rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 4px 0;
+            border-bottom: 2px solid transparent;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
 
-        .nav-tab:hover {
-            border-color: var(--line);
+        .desktop-nav a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
         }
 
-        .nav-tab.active {
-            background: var(--ink);
-            color: #fffdf9;
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
         }
 
-        .nav-actions {
+        .auth-box {
             display: flex;
             align-items: center;
             gap: 8px;
         }
 
-        .auth-group {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-        }
-
-        .member-label {
+        .member-badge {
             font-size: 0.84rem;
             font-weight: 700;
-            color: var(--clay);
+            color: var(--accent);
+            padding: 6px 10px;
+            background: var(--surface-alt);
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
-        .btn-nav-outline {
+        .btn-outline-sm {
             background: transparent;
             color: var(--ink);
             border: 1px solid var(--line);
-            border-radius: 999px;
-            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            padding: 8px 14px;
             font-family: inherit;
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
         }
 
-        .btn-nav-outline:hover {
+        .btn-outline-sm:hover {
             border-color: var(--ink);
+            background: var(--surface-alt);
         }
 
-        .btn-nav-solid {
-            background: var(--rust);
+        .btn-solid-sm {
+            background: var(--accent);
+            color: #fff;
+            border: 1px solid var(--accent);
+            border-radius: var(--radius-md);
+            padding: 8px 14px;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .btn-solid-sm:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        .bag-btn {
+            background: var(--ink);
             color: #fff;
             border: none;
-            border-radius: 999px;
-            padding: 7px 13px;
-            font-family: inherit;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .btn-nav-solid:hover {
-            background: var(--rust-dark);
-        }
-
-        .bag-trigger {
-            background: var(--ink);
-            color: #fffdf9;
-            border: none;
-            border-radius: 999px;
-            padding: 7px 14px;
+            border-radius: var(--radius-md);
+            padding: 8px 15px;
             font-family: inherit;
             font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
+            transition: background 0.2s ease;
         }
 
-        .bag-trigger:hover {
-            background: var(--rust);
+        .bag-btn:hover {
+            background: var(--accent);
         }
 
-        .bag-count {
-            background: var(--rust);
+        .bag-pill {
+            background: var(--accent);
             color: #fff;
             border-radius: 999px;
-            padding: 1px 6px;
+            padding: 1px 7px;
             font-size: 0.75rem;
+            font-weight: 700;
         }
 
-        .bag-trigger:hover .bag-count {
+        .bag-btn:hover .bag-pill {
             background: var(--ink);
         }
 
-        /* Stage */
-        main.stage {
-            flex: 1;
-            min-height: 0;
-            max-width: 1240px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 14px 22px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .view {
+        .menu-toggle {
             display: none;
-            height: 100%;
-            min-height: 0;
-            flex-direction: column;
-        }
-
-        .view.active {
-            display: flex;
-        }
-
-        .eyebrow {
-            display: inline-block;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.11em;
-            text-transform: uppercase;
-            color: var(--rust);
-            margin-bottom: 4px;
-        }
-
-        /* Collection View */
-        .collection-top {
-            flex-shrink: 0;
-            display: grid;
-            grid-template-columns: 1.35fr 0.65fr;
-            gap: 16px;
-            align-items: center;
-            background: var(--surface);
-            border: 1px solid var(--line);
-            border-radius: var(--radius-lg);
-            padding: 12px 18px;
-            margin-bottom: 12px;
-        }
-
-        .hero-copy h1 {
-            font-family: 'Fraunces', serif;
-            font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-            line-height: 1.15;
-            margin-bottom: 4px;
-        }
-
-        .hero-copy p {
-            color: var(--muted);
-            font-size: 0.86rem;
-        }
-
-        .capsule-box {
-            background: var(--bg);
+            background: transparent;
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 9px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            font-size: 0.8rem;
-        }
-
-        .capsule-box strong {
-            color: var(--clay);
-        }
-
-        .toolbar {
-            flex-shrink: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-
-        .filter-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-        }
-
-        .pill {
-            background: var(--surface);
-            border: 1px solid var(--line);
-            color: var(--ink);
-            border-radius: 999px;
-            padding: 5px 12px;
+            padding: 7px 11px;
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.85rem;
             font-weight: 600;
+            color: var(--ink);
             cursor: pointer;
         }
 
-        .pill.active,
-        .pill:hover {
+        /* Mobile Drawer Nav */
+        .mobile-nav {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            padding: 14px 24px 18px;
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mobile-nav.open {
+            display: flex;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .mobile-nav a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-auth {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 8px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 56px 0 48px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .kicker {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 4.4vw, 3.65rem);
+            font-weight: 600;
+            line-height: 1.08;
+            margin-bottom: 16px;
+        }
+
+        .hero-copy p {
+            color: var(--ink-soft);
+            font-size: 1rem;
+            max-width: 52ch;
+            margin-bottom: 24px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-md);
+            padding: 12px 22px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: background 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            border-radius: var(--radius-md);
+            padding: 11px 20px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            display: inline-block;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--ink);
+            color: #fff;
+        }
+
+        .edition-bar {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.88rem;
+        }
+
+        .edition-bar strong {
+            color: var(--ink);
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            display: block;
+        }
+
+        /* Section Layout */
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .section-alt {
+            background: var(--surface-alt);
+        }
+
+        .section-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .section-top h2 {
+            font-size: clamp(1.9rem, 3.2vw, 2.55rem);
+            font-weight: 600;
+            line-height: 1.15;
+        }
+
+        .section-top p {
+            color: var(--ink-soft);
+            max-width: 44ch;
+            font-size: 0.94rem;
+        }
+
+        /* Catalog Controls */
+        .catalog-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .category-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            background: var(--surface);
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 8px 16px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
             background: var(--ink);
             border-color: var(--ink);
             color: #fff;
         }
 
-        .search-input {
+        .search-box {
             background: var(--surface);
+            color: var(--ink);
             border: 1px solid var(--line);
             border-radius: var(--radius-md);
-            padding: 6px 12px;
+            padding: 9px 14px;
             font-family: inherit;
-            font-size: 0.84rem;
-            min-width: 210px;
-            color: var(--ink);
+            font-size: 0.9rem;
+            min-width: 240px;
         }
 
-        .product-grid {
-            flex: 1;
-            min-height: 0;
+        .search-box:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+
+        /* Catalog Grid */
+        .catalog-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            grid-template-rows: repeat(2, minmax(0, 1fr));
-            gap: 12px;
+            gap: 24px;
         }
 
-        .item-card {
+        .garment-card {
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-lg);
             overflow: hidden;
             display: flex;
-            min-height: 0;
+            flex-direction: column;
+            box-shadow: var(--shadow);
         }
 
-        .item-card img {
-            width: 34%;
-            height: 100%;
+        .garment-card img {
+            width: 100%;
+            height: 240px;
             object-fit: cover;
             object-position: center top;
-            flex-shrink: 0;
+            display: block;
         }
 
-        .item-body {
-            padding: 10px 13px;
+        .garment-body {
+            padding: 18px 20px 20px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            min-width: 0;
             flex: 1;
         }
 
-        .item-meta {
-            font-size: 0.68rem;
+        .garment-cat {
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--rust);
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            margin-bottom: 4px;
         }
 
-        .item-card h3 {
-            font-family: 'Fraunces', serif;
-            font-size: 0.98rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+        .garment-body h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
 
-        .item-desc {
-            color: var(--muted);
-            font-size: 0.78rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
+        .garment-desc {
+            color: var(--ink-soft);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            flex: 1;
         }
 
-        .item-footer {
+        .garment-foot {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 8px;
+            gap: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
         }
 
-        .price {
+        .price-tag {
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 1rem;
         }
 
-        .add-btn {
+        .add-item-btn {
             background: var(--ink);
             color: #fff;
             border: none;
-            border-radius: 8px;
-            padding: 5px 10px;
+            border-radius: var(--radius-md);
+            padding: 8px 14px;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.82rem;
             font-weight: 600;
             cursor: pointer;
+            transition: background 0.2s ease;
         }
 
-        .add-btn:hover {
-            background: var(--rust);
+        .add-item-btn:hover {
+            background: var(--accent);
         }
 
-        /* Owners View */
-        .view-header {
-            flex-shrink: 0;
-            margin-bottom: 12px;
-        }
-
-        .view-header h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.55rem;
-        }
-
-        .view-header p {
-            color: var(--muted);
-            font-size: 0.88rem;
-        }
-
+        /* 4 Owners Grid */
         .owners-grid {
-            flex: 1;
-            min-height: 0;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
+            gap: 20px;
         }
 
         .owner-card {
             background: var(--surface);
             border: 1px solid var(--line);
-            border-radius: var(--radius-md);
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            min-height: 0;
+            box-shadow: var(--shadow);
         }
 
         .owner-card img {
             width: 100%;
-            height: 58%;
+            height: 250px;
             object-fit: cover;
             object-position: center top;
             display: block;
-            flex-shrink: 0;
         }
 
-        .owner-info {
-            padding: 10px 13px;
-            flex: 1;
-            min-height: 0;
+        .owner-body {
+            padding: 16px 18px 20px;
         }
 
-        .owner-role {
-            font-size: 0.68rem;
+        .owner-title {
+            font-size: 0.72rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--rust);
-            margin-bottom: 2px;
+            letter-spacing: 0.1em;
+            color: var(--gold);
+            margin-bottom: 4px;
         }
 
-        .owner-info h3 {
-            font-family: 'Fraunces', serif;
-            font-size: 1rem;
-            margin-bottom: 3px;
+        .owner-body h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 6px;
         }
 
-        .owner-info p {
-            color: var(--muted);
-            font-size: 0.78rem;
+        .owner-body p {
+            color: var(--ink-soft);
+            font-size: 0.88rem;
         }
 
-        /* Atelier View */
-        .atelier-layout {
-            flex: 1;
-            min-height: 0;
+        /* House & Hours */
+        .house-grid {
             display: grid;
             grid-template-columns: 1.25fr 0.75fr;
-            gap: 18px;
-            align-items: stretch;
+            gap: 28px;
+            align-items: start;
         }
 
-        .atelier-panel,
-        .hours-box,
-        .booking-card {
+        .house-card,
+        .schedule-card,
+        .appointment-card {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
-            padding: 20px;
+            padding: 28px;
+            box-shadow: var(--shadow);
         }
 
-        .atelier-panel h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.45rem;
-            margin-bottom: 10px;
+        .house-card h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
         }
 
-        .atelier-panel p {
-            color: var(--muted);
-            font-size: 0.9rem;
-            margin-bottom: 10px;
+        .house-card p {
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+            font-size: 0.95rem;
         }
 
-        .hours-box h3 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.15rem;
-            margin-bottom: 10px;
+        .house-card p:last-child {
+            margin-bottom: 0;
         }
 
-        .hours-row {
+        .schedule-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .schedule-row {
             display: flex;
             justify-content: space-between;
-            padding: 8px 0;
+            gap: 12px;
+            padding: 10px 0;
             border-bottom: 1px solid var(--line);
-            font-size: 0.86rem;
+            font-size: 0.9rem;
         }
 
-        .hours-row:last-child {
+        .schedule-row:last-child {
             border-bottom: none;
         }
 
-        /* Fitting View */
-        .booking-card {
-            max-width: 720px;
+        /* Appointment Form */
+        .appointment-card {
+            max-width: 780px;
         }
 
-        .form-grid {
+        .fields-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 14px;
+            gap: 16px;
+            margin-bottom: 18px;
         }
 
         .field label {
             display: block;
-            font-size: 0.8rem;
+            font-size: 0.84rem;
             font-weight: 600;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
         }
 
         .field input,
         .field select {
             width: 100%;
-            padding: 8px 11px;
+            padding: 11px 13px;
             border: 1px solid var(--line);
-            border-radius: 9px;
-            background: var(--bg);
-            font-family: inherit;
-            font-size: 0.88rem;
-            color: var(--ink);
-        }
-
-        .btn-main {
-            background: var(--rust);
-            color: #fff;
-            border: none;
             border-radius: var(--radius-md);
-            padding: 10px 18px;
+            background: var(--bg);
+            color: var(--ink);
             font-family: inherit;
-            font-size: 0.88rem;
+            font-size: 0.92rem;
+        }
+
+        .field input:focus,
+        .field select:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 1px;
+        }
+
+        .status-text {
+            margin-top: 14px;
+            font-size: 0.9rem;
             font-weight: 600;
-            cursor: pointer;
+            color: var(--accent);
         }
 
-        .btn-main:hover {
-            background: var(--rust-dark);
-        }
-
-        .booking-status {
-            margin-top: 10px;
+        /* Footer */
+        .site-footer {
+            background: var(--ink);
+            color: #d6cfc5;
+            padding: 24px 0;
             font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--clay);
         }
 
-        /* Compact Footer */
-        footer {
-            flex-shrink: 0;
-            border-top: 1px solid var(--line);
-            background: var(--sand);
-            padding: 8px 22px;
-            font-size: 0.78rem;
-            color: var(--muted);
-        }
-
-        .footer-inner {
-            max-width: 1240px;
-            margin: 0 auto;
+        .footer-row {
             display: flex;
+            flex-wrap: wrap;
             justify-content: space-between;
+            align-items: center;
             gap: 12px;
         }
 
-        /* Auth Modal */
-        .modal-backdrop {
+        /* Modal Dialogs */
+        .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(35, 23, 18, 0.52);
+            background: rgba(27, 24, 21, 0.56);
             z-index: 80;
             display: none;
             align-items: center;
             justify-content: center;
-            padding: 16px;
+            padding: 20px;
         }
 
-        .modal-backdrop.open {
+        .modal-overlay.open {
             display: flex;
         }
 
-        .modal-card {
+        .modal-panel {
             background: var(--surface);
             border: 1px solid var(--line);
             border-radius: var(--radius-lg);
             width: 100%;
-            max-width: 390px;
-            padding: 22px;
+            max-width: 410px;
+            padding: 24px;
+            box-shadow: var(--shadow);
         }
 
-        .modal-head {
+        .modal-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 12px;
+            margin-bottom: 16px;
         }
 
-        .modal-head h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.3rem;
-        }
-
-        .modal-fields {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 14px;
-        }
-
-        .modal-msg {
-            margin-top: 8px;
-            font-size: 0.84rem;
+        .modal-top h2 {
+            font-size: 1.5rem;
             font-weight: 600;
-            color: var(--rust-dark);
         }
 
-        /* Slide-over Shopping Bag */
-        .drawer-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(35, 23, 18, 0.45);
-            z-index: 60;
-            display: none;
-        }
-
-        .drawer-backdrop.open {
-            display: block;
-        }
-
-        .drawer {
-            position: fixed;
-            top: 0;
-            right: -400px;
-            width: 100%;
-            max-width: 380px;
-            height: 100dvh;
-            background: var(--surface);
-            border-left: 1px solid var(--line);
-            z-index: 70;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            transition: right 0.22s ease;
-        }
-
-        .drawer.open {
-            right: 0;
-        }
-
-        .drawer-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-bottom: 12px;
-            border-bottom: 1px solid var(--line);
-        }
-
-        .drawer-header h2 {
-            font-family: 'Fraunces', serif;
-            font-size: 1.25rem;
-        }
-
-        .close-btn {
+        .icon-close {
             background: transparent;
             border: 1px solid var(--line);
             border-radius: 8px;
-            width: 30px;
-            height: 30px;
-            font-size: 1rem;
-            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            font-size: 1.05rem;
             color: var(--ink);
+            cursor: pointer;
         }
 
-        .bag-items {
-            flex: 1;
-            overflow-y: auto;
-            padding: 12px 0;
+        .modal-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 16px;
         }
 
-        .bag-row {
+        .modal-alert {
+            margin-top: 10px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--accent-hover);
+        }
+
+        /* Slide-Over Shopping Bag */
+        .drawer-scrim {
+            position: fixed;
+            inset: 0;
+            background: rgba(27, 24, 21, 0.45);
+            z-index: 65;
+            display: none;
+        }
+
+        .drawer-scrim.open {
+            display: block;
+        }
+
+        .bag-drawer {
+            position: fixed;
+            top: 0;
+            right: -420px;
+            width: 100%;
+            max-width: 400px;
+            height: 100vh;
+            background: var(--surface);
+            border-left: 1px solid var(--line);
+            z-index: 75;
+            padding: 22px;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.25s ease;
+        }
+
+        .bag-drawer.open {
+            right: 0;
+        }
+
+        .bag-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
-            padding: 10px 0;
+            padding-bottom: 14px;
             border-bottom: 1px solid var(--line);
         }
 
-        .bag-row-title {
+        .bag-head h2 {
+            font-size: 1.45rem;
             font-weight: 600;
-            font-size: 0.9rem;
         }
 
-        .bag-row-sub {
-            font-size: 0.8rem;
-            color: var(--muted);
+        .bag-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 0;
         }
 
-        .qty-controls {
+        .bag-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .bag-entry-name {
+            font-weight: 600;
+            font-size: 0.94rem;
+        }
+
+        .bag-entry-price {
+            font-size: 0.84rem;
+            color: var(--ink-soft);
+        }
+
+        .stepper {
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
 
-        .qty-btn {
-            width: 24px;
-            height: 24px;
+        .step-btn {
+            width: 26px;
+            height: 26px;
             border-radius: 6px;
             border: 1px solid var(--line);
             background: var(--bg);
+            color: var(--ink);
             font-weight: 700;
             cursor: pointer;
-            color: var(--ink);
         }
 
-        .drawer-footer {
+        .bag-foot {
             border-top: 1px solid var(--line);
-            padding-top: 12px;
+            padding-top: 14px;
         }
 
-        .subtotal-line {
+        .total-line {
             display: flex;
             justify-content: space-between;
-            font-size: 0.98rem;
+            font-size: 1.05rem;
             font-weight: 700;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
 
-        .checkout-note {
-            margin-top: 8px;
-            font-size: 0.82rem;
-            color: var(--clay);
+        .bag-note {
+            margin-top: 10px;
+            font-size: 0.85rem;
             font-weight: 600;
+            color: var(--accent);
         }
 
-        @media (max-width: 960px) {
-            body {
-                height: auto;
-                min-height: 100dvh;
-                overflow: hidden;
-            }
-            .collection-top,
-            .atelier-layout {
-                grid-template-columns: 1fr;
-            }
-            .product-grid {
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .catalog-grid {
                 grid-template-columns: repeat(2, 1fr);
-                grid-template-rows: auto;
             }
             .owners-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 860px) {
+            .desktop-nav,
+            .header-controls .auth-box {
+                display: none;
+            }
+            .menu-toggle {
+                display: inline-block;
+            }
+            .hero-grid,
+            .house-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-visual img {
+                height: 340px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-inner {
+                padding: 12px 16px;
+            }
+            .container {
+                padding: 0 16px;
+            }
+            .brand-name {
+                font-size: 1.12rem;
+                letter-spacing: 0.05em;
+            }
+            .hero {
+                padding: 36px 0 32px;
+            }
+            .section {
+                padding: 44px 0;
+            }
+            .catalog-grid,
+            .owners-grid,
+            .fields-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-box {
+                width: 100%;
+                min-width: 0;
+            }
+            .edition-bar {
+                flex-direction: column;
+                align-items: flex-start;
             }
         }
     </style>
 </head>
 <body>
 
-    <header class="topbar">
-        <div class="topbar-inner">
-            <a href="#collection" class="brand" data-tab="collection">
-                <span class="brand-dot" aria-hidden="true"></span>
-               DRIX FASHION STYLE
+    <header class="site-header">
+        <div class="header-inner">
+            <a href="#top" class="brand">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">DRIX FASHION STYLE</span>
             </a>
 
-            <nav aria-label="Primary">
-                <ul class="nav-tabs">
-                    <li><button type="button" class="nav-tab active" data-tab="collection">Collection</button></li>
-                    <li><button type="button" class="nav-tab" data-tab="owners">4 Owners</button></li>
-                    <li><button type="button" class="nav-tab" data-tab="atelier">Atelier</button></li>
-                    <li><button type="button" class="nav-tab" data-tab="fitting">Fitting</button></li>
-                </ul>
+            <nav class="desktop-nav" aria-label="Main navigation">
+                <a href="#catalog">Catalog</a>
+                <a href="#owners">4 Owners</a>
+                <a href="#house">The House</a>
+                <a href="#fitting">Fitting</a>
             </nav>
 
-            <div class="nav-actions">
-                <div class="auth-group" id="authControls">
-                    <button type="button" class="btn-nav-outline" id="openLoginBtn">Log In</button>
-                    <button type="button" class="btn-nav-solid" id="openSignupBtn">Sign Up</button>
+            <div class="header-controls">
+                <div class="auth-box" id="desktopAuth">
+                    <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
+                    <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
                 </div>
 
-                <button type="button" class="bag-trigger" id="openBagBtn" aria-label="Open shopping bag">
-                    Bag <span class="bag-count" id="bagCount">0</span>
+                <button type="button" class="bag-btn" id="openBagBtn" aria-label="Open shopping bag">
+                    Bag <span class="bag-pill" id="bagCount">0</span>
+                </button>
+
+                <button type="button" class="menu-toggle" id="menuToggleBtn" aria-expanded="false" aria-controls="mobileNav">
+                    Menu
                 </button>
             </div>
         </div>
+
+        <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+            <a href="#catalog">Catalog</a>
+            <a href="#owners">4 Owners</a>
+            <a href="#house">The House</a>
+            <a href="#fitting">Fitting</a>
+            <div class="mobile-auth" id="mobileAuth">
+                <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
+                <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
+            </div>
+        </nav>
     </header>
 
-    <main class="stage">
-        <!-- View 1: Collection -->
-        <section class="view active" id="view-collection" aria-label="Clothing Collection">
-            <div class="collection-top">
+    <main id="top">
+        <section class="hero">
+            <div class="container hero-grid">
                 <div class="hero-copy">
-                    <span class="eyebrow">Coastal Wardrobe Essentials</span>
-                    <h1>Breathable silhouettes for warm days.</h1>
-                    <p>Garment-washed linen shirts, relaxed trousers, and everyday layers cut for easy movement.</p>
+                    <span class="kicker">DRIX FASHION STYLE · Lapu-Lapu City</span>
+                    <h1>Structured ease for everyday dressing.</h1>
+                    <p>
+                        Refined linen shirts, tailored trousers, and transitional layers
+                        crafted for clean proportions, breathable comfort, and lasting wear.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#catalog" class="btn-primary">View Catalog</a>
+                        <a href="#fitting" class="btn-secondary">Schedule Fitting</a>
+                    </div>
+                    <div class="edition-bar">
+                        <span id="editionLabel"><strong>Current Edit:</strong> Sand Linen &amp; Umber</span>
+                        <button type="button" class="filter-btn" id="switchEditBtn">Next Edit</button>
+                    </div>
                 </div>
 
-                <div class="capsule-box">
-                    <span id="capsuleText"><strong>Capsule:</strong> Raw Linen &amp; Terracotta</span>
-                    <button type="button" class="pill" id="cycleCapsuleBtn">Switch</button>
+                <div class="hero-visual">
+                    <img
+                        src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900"
+                        alt="DRIX FASHION STYLE editorial look"
+                    >
                 </div>
-            </div>
-
-            <div class="toolbar">
-                <div class="filter-pills" role="group" aria-label="Clothing categories">
-                    <button type="button" class="pill active" data-category="all">All</button>
-                    <button type="button" class="pill" data-category="tops">Tops &amp; Shirts</button>
-                    <button type="button" class="pill" data-category="bottoms">Trousers &amp; Skirts</button>
-                    <button type="button" class="pill" data-category="outerwear">Layers</button>
-                </div>
-
-                <input
-                    type="search"
-                    id="productSearch"
-                    class="search-input"
-                    placeholder="Search garments..."
-                    aria-label="Search clothing items"
-                >
-            </div>
-
-            <div class="product-grid" id="productGrid"></div>
-        </section>
-
-        <!-- View 2: 4 Owners -->
-        <section class="view" id="view-owners" aria-label="4 Owners">
-            <div class="view-header">
-                <span class="eyebrow">Founders &amp; Leadership</span>
-                <h2>Meet the 4 Owners</h2>
-                <p>The four partners behind Solana Atelier's silhouettes, fabrics, fit, and showroom.</p>
-            </div>
-
-            <div class="owners-grid">
-                <article class="owner-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
-                        alt="Portrait of Tala Mendoza"
-                    >
-                    <div class="owner-info">
-                        <div class="owner-role">Creative Direction</div>
-                        <h3>Tala Mendoza</h3>
-                        <p>Shapes seasonal cuts, dye lots, and relaxed coastal proportions.</p>
-                    </div>
-                </article>
-
-                <article class="owner-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
-                        alt="Portrait of Mateo Cruz"
-                    >
-                    <div class="owner-info">
-                        <div class="owner-role">Textile Sourcing</div>
-                        <h3>Mateo Cruz</h3>
-                        <p>Sources linen, poplin, and twill bolts and oversees enzyme washes.</p>
-                    </div>
-                </article>
-
-                <article class="owner-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600"
-                        alt="Portrait of Bea Navarro"
-                    >
-                    <div class="owner-info">
-                        <div class="owner-role">Operations &amp; Fit</div>
-                        <h3>Bea Navarro</h3>
-                        <p>Oversees grading, showroom fittings, and complimentary hemming.</p>
-                    </div>
-                </article>
-
-                <article class="owner-card">
-                    <img
-                        src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
-                        alt="Portrait of Luis Ramos"
-                    >
-                    <div class="owner-info">
-                        <div class="owner-role">Retail &amp; Client Care</div>
-                        <h3>Luis Ramos</h3>
-                        <p>Leads showroom styling, bag holds, and member support.</p>
-                    </div>
-                </article>
             </div>
         </section>
 
-        <!-- View 3: Atelier -->
-        <section class="view" id="view-atelier" aria-label="About the Atelier">
-            <div class="atelier-layout">
-                <div class="atelier-panel">
-                    <span class="eyebrow">Fabric &amp; Fit</span>
-                    <h2>Natural fibers softened before they reach the rack.</h2>
+        <section class="section" id="catalog">
+            <div class="container">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">Seasonal Selection</span>
+                        <h2>Curated Garments</h2>
+                    </div>
+                    <p>Filter by category or search by cut, weave, or garment type.</p>
+                </div>
+
+                <div class="catalog-bar">
+                    <div class="category-group" role="group" aria-label="Garment categories">
+                        <button type="button" class="filter-btn active" data-filter="all">All Pieces</button>
+                        <button type="button" class="filter-btn" data-filter="tops">Shirts &amp; Tops</button>
+                        <button type="button" class="filter-btn" data-filter="bottoms">Trousers &amp; Skirts</button>
+                        <button type="button" class="filter-btn" data-filter="layers">Outerwear &amp; Knits</button>
+                    </div>
+
+                    <input
+                        type="search"
+                        id="catalogSearch"
+                        class="search-box"
+                        placeholder="Search garments..."
+                        aria-label="Search garments"
+                    >
+                </div>
+
+                <div class="catalog-grid" id="catalogGrid"></div>
+            </div>
+        </section>
+
+        <section class="section section-alt" id="owners">
+            <div class="container">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">Leadership</span>
+                        <h2>The 4 Owners</h2>
+                    </div>
+                    <p>The four partners guiding design, textiles, tailoring, and client service.</p>
+                </div>
+
+                <div class="owners-grid">
+                    <article class="owner-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600"
+                            alt="Tala Mendoza, Co-Owner and Creative Director"
+                        >
+                        <div class="owner-body">
+                            <div class="owner-title">Creative Direction</div>
+                            <h3>Tala Mendoza</h3>
+                            <p>Directs seasonal silhouettes, palette direction, and garment proportion.</p>
+                        </div>
+                    </article>
+
+                    <article class="owner-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600"
+                            alt="Mateo Cruz, Co-Owner and Textile Lead"
+                        >
+                        <div class="owner-body">
+                            <div class="owner-title">Textile Sourcing</div>
+                            <h3>Mateo Cruz</h3>
+                            <p>Sources linen, poplin, and twill bolts and manages fabric finishing.</p>
+                        </div>
+                    </article>
+
+                    <article class="owner-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600"
+                            alt="Bea Navarro, Co-Owner and Tailoring Lead"
+                        >
+                        <div class="owner-body">
+                            <div class="owner-title">Fit &amp; Tailoring</div>
+                            <h3>Bea Navarro</h3>
+                            <p>Oversees pattern grading, private fittings, and length adjustments.</p>
+                        </div>
+                    </article>
+
+                    <article class="owner-card">
+                        <img
+                            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600"
+                            alt="Luis Ramos, Co-Owner and Operations Lead"
+                        >
+                        <div class="owner-body">
+                            <div class="owner-title">Operations &amp; Care</div>
+                            <h3>Luis Ramos</h3>
+                            <p>Manages showroom operations, bag holds, and client appointments.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="house">
+            <div class="container house-grid">
+                <div class="house-card">
+                    <span class="kicker">The House</span>
+                    <h2>Thoughtful construction built for daily rotation.</h2>
                     <p>
-                        Every Solana Atelier piece starts with mid-weight linen, combed cotton
-                        poplin, or brushed twill. We wash our fabrics before cutting so
-                        garments feel soft and drape naturally from day one.
+                        DRIX FASHION STYLE focuses on versatile wardrobe pieces made from
+                        breathable natural fibers. Each fabric is pre-washed for soft handfeel
+                        and consistent drape across seasons.
                     </p>
                     <p>
-                        Complimentary trouser and skirt hemming is available at our Lapu-Lapu
-                        showroom.
+                        Clients visiting our showroom receive complimentary trouser and skirt
+                        hemming along with one-on-one sizing guidance.
                     </p>
                 </div>
 
-                <aside class="hours-box" aria-label="Showroom hours and location">
+                <aside class="schedule-card" aria-label="Showroom hours and location">
                     <h3>Showroom Hours</h3>
-                    <div class="hours-row"><span>Tue – Sat</span><span>10:00 AM – 7:00 PM</span></div>
-                    <div class="hours-row"><span>Sunday</span><span>12:00 PM – 6:00 PM</span></div>
-                    <div class="hours-row"><span>Location</span><span>Mactan Newtown, Lapu-Lapu</span></div>
+                    <div class="schedule-row"><span>Tuesday – Saturday</span><span>10:00 AM – 7:00 PM</span></div>
+                    <div class="schedule-row"><span>Sunday</span><span>12:00 PM – 6:00 PM</span></div>
+                    <div class="schedule-row"><span>Monday</span><span>By Appointment</span></div>
+                    <div class="schedule-row"><span>Showroom</span><span>Mactan Newtown, Lapu-Lapu</span></div>
                 </aside>
             </div>
         </section>
 
-        <!-- View 4: Fitting -->
-        <section class="view" id="view-fitting" aria-label="Reserve a Fitting">
-            <div class="view-header">
-                <span class="eyebrow">Private Styling</span>
-                <h2>Reserve a Fitting Room</h2>
-                <p>Select your size and preferred time slot for showroom try-ons.</p>
-            </div>
-
-            <form class="booking-card" id="fittingForm">
-                <div class="form-grid">
-                    <div class="field">
-                        <label for="clientName">Your Name</label>
-                        <input type="text" id="clientName" placeholder="Marco Santos" required>
+        <section class="section section-alt" id="fitting">
+            <div class="container">
+                <div class="section-top">
+                    <div>
+                        <span class="kicker">Appointments</span>
+                        <h2>Book a Fitting Session</h2>
                     </div>
-                    <div class="field">
-                        <label for="sizePref">Primary Size</label>
-                        <select id="sizePref">
-                            <option value="Small">Small</option>
-                            <option value="Medium" selected>Medium</option>
-                            <option value="Large">Large</option>
-                            <option value="X-Large">X-Large</option>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="visitDate">Preferred Date</label>
-                        <input type="date" id="visitDate" required>
-                    </div>
-                    <div class="field">
-                        <label for="visitTime">Time Slot</label>
-                        <select id="visitTime">
-                            <option value="11:00 AM">11:00 AM</option>
-                            <option value="01:30 PM">01:30 PM</option>
-                            <option value="03:30 PM">03:30 PM</option>
-                            <option value="05:00 PM">05:00 PM</option>
-                        </select>
-                    </div>
+                    <p>Reserve a fitting slot with your preferred size and date.</p>
                 </div>
-                <button type="submit" class="btn-main">Reserve Fitting</button>
-                <p class="booking-status" id="fittingStatus" aria-live="polite"></p>
-            </form>
+
+                <form class="appointment-card" id="fittingForm">
+                    <div class="fields-grid">
+                        <div class="field">
+                            <label for="apptName">Full Name</label>
+                            <input type="text" id="apptName" placeholder="Marco Santos" required>
+                        </div>
+                        <div class="field">
+                            <label for="apptSize">Preferred Size</label>
+                            <select id="apptSize">
+                                <option value="Small">Small</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Large">Large</option>
+                                <option value="X-Large">X-Large</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="apptDate">Date</label>
+                            <input type="date" id="apptDate" required>
+                        </div>
+                        <div class="field">
+                            <label for="apptTime">Time</label>
+                            <select id="apptTime">
+                                <option value="11:00 AM">11:00 AM</option>
+                                <option value="01:30 PM">01:30 PM</option>
+                                <option value="03:30 PM">03:30 PM</option>
+                                <option value="05:00 PM">05:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Confirm Appointment</button>
+                    <p class="status-text" id="fittingStatus" aria-live="polite"></p>
+                </form>
+            </div>
         </section>
     </main>
 
-    <footer>
-        <div class="footer-inner">
-            <span>Solana Atelier · Lapu-Lapu City</span>
-            <span>care@solanaatelier.example · © 2026</span>
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <span>DRIX FASHION STYLE · Lapu-Lapu City</span>
+            <span>concierge@drixfashion.example · © 2026</span>
         </div>
     </footer>
 
     <!-- Log In Modal -->
-    <div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginHeading">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h2 id="loginHeading">Log In</h2>
-                <button type="button" class="close-btn" data-close-modal="loginModal" aria-label="Close log in">×</button>
+    <div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal-panel">
+            <div class="modal-top">
+                <h2 id="loginTitle">Member Log In</h2>
+                <button type="button" class="icon-close" data-close-auth="loginModal" aria-label="Close log in modal">×</button>
             </div>
             <form id="loginForm">
-                <div class="modal-fields">
+                <div class="modal-stack">
                     <div class="field">
-                        <label for="loginEmail">Email</label>
+                        <label for="loginEmail">Email Address</label>
                         <input type="email" id="loginEmail" required>
                     </div>
                     <div class="field">
@@ -998,177 +1188,162 @@
                         <input type="password" id="loginPassword" required>
                     </div>
                 </div>
-                <button type="submit" class="btn-main" style="width: 100%;">Log In</button>
-                <p class="modal-msg" id="loginMsg" aria-live="polite"></p>
+                <button type="submit" class="btn-primary" style="width: 100%;">Log In</button>
+                <p class="modal-alert" id="loginAlert" aria-live="polite"></p>
             </form>
         </div>
     </div>
 
     <!-- Sign Up Modal -->
-    <div class="modal-backdrop" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupHeading">
-        <div class="modal-card">
-            <div class="modal-head">
-                <h2 id="signupHeading">Sign Up</h2>
-                <button type="button" class="close-btn" data-close-modal="signupModal" aria-label="Close sign up">×</button>
+    <div class="modal-overlay" id="signupModal" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+        <div class="modal-panel">
+            <div class="modal-top">
+                <h2 id="signupTitle">Create Account</h2>
+                <button type="button" class="icon-close" data-close-auth="signupModal" aria-label="Close sign up modal">×</button>
             </div>
             <form id="signupForm">
-                <div class="modal-fields">
+                <div class="modal-stack">
                     <div class="field">
                         <label for="signupName">Full Name</label>
                         <input type="text" id="signupName" required>
                     </div>
                     <div class="field">
-                        <label for="signupEmail">Email</label>
+                        <label for="signupEmail">Email Address</label>
                         <input type="email" id="signupEmail" required>
                     </div>
                     <div class="field">
-                        <label for="signupPassword">Password (min 6 chars)</label>
+                        <label for="signupPassword">Password (minimum 6 characters)</label>
                         <input type="password" id="signupPassword" minlength="6" required>
                     </div>
                 </div>
-                <button type="submit" class="btn-main" style="width: 100%;">Create Account</button>
-                <p class="modal-msg" id="signupMsg" aria-live="polite"></p>
+                <button type="submit" class="btn-primary" style="width: 100%;">Sign Up</button>
+                <p class="modal-alert" id="signupAlert" aria-live="polite"></p>
             </form>
         </div>
     </div>
 
-    <!-- Slide-over Bag -->
-    <div class="drawer-backdrop" id="bagBackdrop"></div>
-    <aside class="drawer" id="bagDrawer" aria-label="Shopping Bag">
-        <div class="drawer-header">
-            <h2>Your Bag</h2>
-            <button type="button" class="close-btn" id="closeBagBtn" aria-label="Close shopping bag">×</button>
+    <!-- Shopping Bag Drawer -->
+    <div class="drawer-scrim" id="bagScrim"></div>
+    <aside class="bag-drawer" id="bagDrawer" aria-label="Shopping Bag">
+        <div class="bag-head">
+            <h2>Shopping Bag</h2>
+            <button type="button" class="icon-close" id="closeBagBtn" aria-label="Close shopping bag">×</button>
         </div>
 
-        <div class="bag-items" id="bagItems"></div>
+        <div class="bag-list" id="bagList"></div>
 
-        <div class="drawer-footer">
-            <div class="subtotal-line">
+        <div class="bag-foot">
+            <div class="total-line">
                 <span>Subtotal</span>
-                <span id="bagSubtotal">₱0</span>
+                <span id="bagTotal">₱0</span>
             </div>
-            <button type="button" class="btn-main" id="checkoutBtn" style="width: 100%;">
+            <button type="button" class="btn-primary" id="checkoutBtn" style="width: 100%;">
                 Request Bag Hold
             </button>
-            <p class="checkout-note" id="checkoutNote" aria-live="polite"></p>
+            <p class="bag-note" id="bagNote" aria-live="polite"></p>
         </div>
     </aside>
 
     <script>
-        const CLOTHING_ITEMS = [
+        const GARMENTS = [
             {
-                id: "camp-shirt",
+                id: "linen-camp",
                 name: "Washed Linen Camp Shirt",
                 category: "tops",
                 price: 1680,
-                desc: "Boxy short-sleeve shirt with coconut buttons and notched collar.",
+                desc: "Relaxed camp-collar shirt with horn buttons and clean side vents.",
                 img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
             },
             {
                 id: "poplin-tee",
-                name: "Heavy Poplin Pocket Tee",
+                name: "Structured Poplin Tee",
                 category: "tops",
                 price: 1120,
-                desc: "Structured crewneck tee in crisp combed cotton.",
+                desc: "Crisp combed-cotton crewneck designed for neat layering.",
                 img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
             },
             {
-                id: "pleated-pant",
-                name: "Double-Pleat Trouser",
+                id: "pleated-trouser",
+                name: "Pleated Twill Trouser",
                 category: "bottoms",
                 price: 2250,
-                desc: "Tapered wide-leg pant in breathable cotton twill.",
+                desc: "Tailored wide-leg trouser with front pleats and slant pockets.",
                 img: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=600"
             },
             {
-                id: "midi-skirt",
-                name: "Gathered Linen Midi Skirt",
+                id: "linen-midi",
+                name: "Tailored Linen Midi Skirt",
                 category: "bottoms",
                 price: 1890,
-                desc: "Flowing A-line skirt with elasticated back waist.",
+                desc: "Fluid midi silhouette with structured waistband and side closure.",
                 img: "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600"
             },
             {
-                id: "chore-coat",
-                name: "Brushed Twill Chore Jacket",
-                category: "outerwear",
+                id: "twill-jacket",
+                name: "Brushed Twill Overshirt",
+                category: "layers",
                 price: 2790,
-                desc: "Unlined three-pocket jacket for breezy evenings.",
+                desc: "Unlined work-inspired overshirt for crisp evenings and travel.",
                 img: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600"
             },
             {
                 id: "knit-cardigan",
-                name: "Open-Weave Knit Cardigan",
-                category: "outerwear",
+                name: "Fine-Gauge Knit Cardigan",
+                category: "layers",
                 price: 2100,
-                desc: "Airy cotton knit layer for daily separates.",
+                desc: "Breathable cotton knit cardigan tailored for year-round wear.",
                 img: "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?w=600"
             }
         ];
 
-        const CAPSULE_DROPS = [
-            "<strong>Capsule:</strong> Raw Linen &amp; Terracotta",
-            "<strong>Capsule:</strong> Sunbleached Indigo",
-            "<strong>Capsule:</strong> Oat &amp; Espresso"
+        const EDITIONS = [
+            "<strong>Current Edit:</strong> Sand Linen &amp; Umber",
+            "<strong>Current Edit:</strong> Slate Indigo &amp; Chalk",
+            "<strong>Current Edit:</strong> Warm Oat &amp; Espresso"
         ];
 
-        let activeCategory = "all";
-        let searchQuery = "";
-        let capsuleIdx = 0;
-        let failedAttempts = 0;
-        let bag = JSON.parse(localStorage.getItem("solanaAtelierBag") || "[]");
+        let activeFilter = "all";
+        let searchTerm = "";
+        let editionIndex = 0;
+        let failedLogins = 0;
+        let bag = JSON.parse(localStorage.getItem("drixFashionBag") || "[]");
 
-        const productGrid = document.getElementById("productGrid");
+        const catalogGrid = document.getElementById("catalogGrid");
         const bagCount = document.getElementById("bagCount");
-        const bagItems = document.getElementById("bagItems");
-        const bagSubtotal = document.getElementById("bagSubtotal");
-        const drawer = document.getElementById("bagDrawer");
-        const backdrop = document.getElementById("bagBackdrop");
-        const authControls = document.getElementById("authControls");
+        const bagList = document.getElementById("bagList");
+        const bagTotal = document.getElementById("bagTotal");
+        const bagDrawer = document.getElementById("bagDrawer");
+        const bagScrim = document.getElementById("bagScrim");
+        const mobileNav = document.getElementById("mobileNav");
+        const menuToggleBtn = document.getElementById("menuToggleBtn");
 
-        function formatPeso(amount) {
-            return "₱" + amount.toLocaleString("en-PH");
+        function formatPeso(value) {
+            return "₱" + value.toLocaleString("en-PH");
         }
 
         function saveBag() {
-            localStorage.setItem("solanaAtelierBag", JSON.stringify(bag));
+            localStorage.setItem("drixFashionBag", JSON.stringify(bag));
         }
 
-        function setActiveView(tabName) {
-            document.querySelectorAll(".nav-tab").forEach((btn) => {
-                btn.classList.toggle("active", btn.dataset.tab === tabName);
-            });
-            document.querySelectorAll(".view").forEach((sec) => {
-                sec.classList.toggle("active", sec.id === "view-" + tabName);
-            });
+        function readUsers() {
+            return JSON.parse(localStorage.getItem("drixFashionUsers") || "[]");
         }
 
-        document.querySelectorAll("[data-tab]").forEach((el) => {
-            el.addEventListener("click", (e) => {
-                e.preventDefault();
-                setActiveView(el.dataset.tab);
-            });
-        });
-
-        function getUsers() {
-            return JSON.parse(localStorage.getItem("solanaUsers") || "[]");
+        function writeUsers(users) {
+            localStorage.setItem("drixFashionUsers", JSON.stringify(users));
         }
 
-        function setUsers(users) {
-            localStorage.setItem("solanaUsers", JSON.stringify(users));
+        function readSession() {
+            return JSON.parse(localStorage.getItem("drixFashionSession") || "null");
         }
 
-        function getCurrentUser() {
-            return JSON.parse(localStorage.getItem("solanaSession") || "null");
-        }
-
-        function setCurrentUser(user) {
+        function writeSession(user) {
             if (user) {
-                localStorage.setItem("solanaSession", JSON.stringify(user));
+                localStorage.setItem("drixFashionSession", JSON.stringify(user));
             } else {
-                localStorage.removeItem("solanaSession");
+                localStorage.removeItem("drixFashionSession");
             }
-            renderAuthBar();
+            renderAuth();
         }
 
         function openModal(id) {
@@ -1179,60 +1354,73 @@
             document.getElementById(id).classList.remove("open");
         }
 
-        function renderAuthBar() {
-            const user = getCurrentUser();
-            if (user) {
-                authControls.innerHTML = `
-                    <span class="member-label">${user.name}</span>
-                    <button type="button" class="btn-nav-outline" id="logoutBtn">Log Out</button>
-                `;
-                document.getElementById("logoutBtn").addEventListener("click", () => {
-                    setCurrentUser(null);
-                });
-            } else {
-                authControls.innerHTML = `
-                    <button type="button" class="btn-nav-outline" id="openLoginBtn">Log In</button>
-                    <button type="button" class="btn-nav-solid" id="openSignupBtn">Sign Up</button>
-                `;
-                document.getElementById("openLoginBtn").addEventListener("click", () => {
-                    document.getElementById("loginMsg").textContent = "";
-                    openModal("loginModal");
-                });
-                document.getElementById("openSignupBtn").addEventListener("click", () => {
-                    document.getElementById("signupMsg").textContent = "";
-                    openModal("signupModal");
-                });
-            }
+        function setMobileMenu(open) {
+            mobileNav.classList.toggle("open", open);
+            menuToggleBtn.setAttribute("aria-expanded", String(open));
         }
 
-        function renderProducts() {
-            const filtered = CLOTHING_ITEMS.filter((item) => {
-                const matchesCat = activeCategory === "all" || item.category === activeCategory;
-                const matchesText =
-                    item.name.toLowerCase().includes(searchQuery) ||
-                    item.desc.toLowerCase().includes(searchQuery);
-                return matchesCat && matchesText;
+        function renderAuth() {
+            const session = readSession();
+            const containers = [document.getElementById("desktopAuth"), document.getElementById("mobileAuth")];
+
+            containers.forEach((el) => {
+                if (!el) return;
+                if (session) {
+                    el.innerHTML = `
+                        <span class="member-badge">${session.name}</span>
+                        <button type="button" class="btn-outline-sm logout-trigger">Log Out</button>
+                    `;
+                } else {
+                    el.innerHTML = `
+                        <button type="button" class="btn-outline-sm" data-open-auth="loginModal">Log In</button>
+                        <button type="button" class="btn-solid-sm" data-open-auth="signupModal">Sign Up</button>
+                    `;
+                }
             });
 
-            if (!filtered.length) {
-                productGrid.innerHTML = "<p>No garments match your filter.</p>";
+            document.querySelectorAll("[data-open-auth]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    setMobileMenu(false);
+                    document.getElementById("loginAlert").textContent = "";
+                    document.getElementById("signupAlert").textContent = "";
+                    openModal(btn.dataset.openAuth);
+                });
+            });
+
+            document.querySelectorAll(".logout-trigger").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    setMobileMenu(false);
+                    writeSession(null);
+                });
+            });
+        }
+
+        function renderCatalog() {
+            const matches = GARMENTS.filter((item) => {
+                const byCat = activeFilter === "all" || item.category === activeFilter;
+                const byText =
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.desc.toLowerCase().includes(searchTerm);
+                return byCat && byText;
+            });
+
+            if (!matches.length) {
+                catalogGrid.innerHTML = "<p>No garments match your current filter.</p>";
                 return;
             }
 
-            productGrid.innerHTML = filtered
+            catalogGrid.innerHTML = matches
                 .map(
                     (item) => `
-                <article class="item-card">
+                <article class="garment-card">
                     <img src="${item.img}" alt="${item.name}">
-                    <div class="item-body">
-                        <div>
-                            <span class="item-meta">${item.category}</span>
-                            <h3>${item.name}</h3>
-                            <p class="item-desc">${item.desc}</p>
-                        </div>
-                        <div class="item-footer">
-                            <span class="price">${formatPeso(item.price)}</span>
-                            <button type="button" class="add-btn" data-id="${item.id}">Add</button>
+                    <div class="garment-body">
+                        <span class="garment-cat">${item.category}</span>
+                        <h3>${item.name}</h3>
+                        <p class="garment-desc">${item.desc}</p>
+                        <div class="garment-foot">
+                            <span class="price-tag">${formatPeso(item.price)}</span>
+                            <button type="button" class="add-item-btn" data-id="${item.id}">Add to Bag</button>
                         </div>
                     </div>
                 </article>
@@ -1242,29 +1430,29 @@
         }
 
         function renderBag() {
-            const totalQty = bag.reduce((sum, entry) => sum + entry.qty, 0);
+            const count = bag.reduce((sum, entry) => sum + entry.qty, 0);
             const subtotal = bag.reduce((sum, entry) => sum + entry.price * entry.qty, 0);
 
-            bagCount.textContent = totalQty;
-            bagSubtotal.textContent = formatPeso(subtotal);
+            bagCount.textContent = count;
+            bagTotal.textContent = formatPeso(subtotal);
 
             if (!bag.length) {
-                bagItems.innerHTML = "<p class='bag-row-sub'>Your bag is empty.</p>";
+                bagList.innerHTML = "<p class='bag-entry-price'>Your bag is currently empty.</p>";
                 return;
             }
 
-            bagItems.innerHTML = bag
+            bagList.innerHTML = bag
                 .map(
                     (entry) => `
-                <div class="bag-row">
+                <div class="bag-entry">
                     <div>
-                        <div class="bag-row-title">${entry.name}</div>
-                        <div class="bag-row-sub">${formatPeso(entry.price * entry.qty)}</div>
+                        <div class="bag-entry-name">${entry.name}</div>
+                        <div class="bag-entry-price">${formatPeso(entry.price * entry.qty)}</div>
                     </div>
-                    <div class="qty-controls">
-                        <button type="button" class="qty-btn" data-action="dec" data-id="${entry.id}" aria-label="Decrease quantity">−</button>
+                    <div class="stepper">
+                        <button type="button" class="step-btn" data-step="dec" data-id="${entry.id}" aria-label="Decrease quantity">−</button>
                         <span>${entry.qty}</span>
-                        <button type="button" class="qty-btn" data-action="inc" data-id="${entry.id}" aria-label="Increase quantity">+</button>
+                        <button type="button" class="step-btn" data-step="inc" data-id="${entry.id}" aria-label="Increase quantity">+</button>
                     </div>
                 </div>
             `
@@ -1272,39 +1460,48 @@
                 .join("");
         }
 
-        function addToBag(id) {
-            const product = CLOTHING_ITEMS.find((m) => m.id === id);
-            if (!product) return;
+        function addGarment(id) {
+            const garment = GARMENTS.find((g) => g.id === id);
+            if (!garment) return;
 
-            const existing = bag.find((b) => b.id === id);
+            const existing = bag.find((item) => item.id === id);
             if (existing) {
                 existing.qty += 1;
             } else {
-                bag.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+                bag.push({ id: garment.id, name: garment.name, price: garment.price, qty: 1 });
             }
 
             saveBag();
             renderBag();
-            document.getElementById("checkoutNote").textContent = "";
+            document.getElementById("bagNote").textContent = "";
         }
 
         function openBag() {
-            drawer.classList.add("open");
-            backdrop.classList.add("open");
+            setMobileMenu(false);
+            bagDrawer.classList.add("open");
+            bagScrim.classList.add("open");
         }
 
         function closeBag() {
-            drawer.classList.remove("open");
-            backdrop.classList.remove("open");
+            bagDrawer.classList.remove("open");
+            bagScrim.classList.remove("open");
         }
 
-        document.querySelectorAll("[data-close-modal]").forEach((btn) => {
-            btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+        menuToggleBtn.addEventListener("click", () => {
+            setMobileMenu(!mobileNav.classList.contains("open"));
         });
 
-        document.querySelectorAll(".modal-backdrop").forEach((m) => {
-            m.addEventListener("click", (e) => {
-                if (e.target === m) m.classList.remove("open");
+        mobileNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => setMobileMenu(false));
+        });
+
+        document.querySelectorAll("[data-close-auth]").forEach((btn) => {
+            btn.addEventListener("click", () => closeModal(btn.dataset.closeAuth));
+        });
+
+        document.querySelectorAll(".modal-overlay").forEach((overlay) => {
+            overlay.addEventListener("click", (e) => {
+                if (e.target === overlay) overlay.classList.remove("open");
             });
         });
 
@@ -1313,18 +1510,18 @@
             const name = document.getElementById("signupName").value.trim();
             const email = document.getElementById("signupEmail").value.trim().toLowerCase();
             const password = document.getElementById("signupPassword").value;
-            const msg = document.getElementById("signupMsg");
+            const alertEl = document.getElementById("signupAlert");
 
-            const users = getUsers();
+            const users = readUsers();
             if (users.some((u) => u.email === email)) {
-                msg.textContent = "That email is already registered.";
+                alertEl.textContent = "An account with this email already exists.";
                 return;
             }
 
             users.push({ name, email, password });
-            setUsers(users);
-            setCurrentUser({ name, email });
-            failedAttempts = 0;
+            writeUsers(users);
+            writeSession({ name, email });
+            failedLogins = 0;
             e.target.reset();
             closeModal("signupModal");
         });
@@ -1333,57 +1530,60 @@
             e.preventDefault();
             const email = document.getElementById("loginEmail").value.trim().toLowerCase();
             const password = document.getElementById("loginPassword").value;
-            const msg = document.getElementById("loginMsg");
+            const alertEl = document.getElementById("loginAlert");
 
-            if (failedAttempts >= 5) {
-                msg.textContent = "Too many failed attempts. Refresh the page to try again.";
+            if (failedLogins >= 5) {
+                alertEl.textContent = "Too many failed attempts. Refresh the page to try again.";
                 return;
             }
 
-            const match = getUsers().find((u) => u.email === email && u.password === password);
-            if (!match) {
-                failedAttempts += 1;
-                msg.textContent = `Incorrect email or password. Login blocked (${failedAttempts}/5 attempts).`;
+            const matchedUser = readUsers().find(
+                (u) => u.email === email && u.password === password
+            );
+
+            if (!matchedUser) {
+                failedLogins += 1;
+                alertEl.textContent = `Incorrect email or password. Sign-in blocked (${failedLogins}/5 attempts).`;
                 document.getElementById("loginPassword").value = "";
                 return;
             }
 
-            failedAttempts = 0;
-            setCurrentUser({ name: match.name, email: match.email });
+            failedLogins = 0;
+            writeSession({ name: matchedUser.name, email: matchedUser.email });
             e.target.reset();
             closeModal("loginModal");
         });
 
-        document.querySelectorAll(".pill[data-category]").forEach((btn) => {
+        document.querySelectorAll(".filter-btn[data-filter]").forEach((btn) => {
             btn.addEventListener("click", () => {
-                document.querySelectorAll(".pill[data-category]").forEach((b) => b.classList.remove("active"));
+                document.querySelectorAll(".filter-btn[data-filter]").forEach((b) => b.classList.remove("active"));
                 btn.classList.add("active");
-                activeCategory = btn.dataset.category;
-                renderProducts();
+                activeFilter = btn.dataset.filter;
+                renderCatalog();
             });
         });
 
-        document.getElementById("productSearch").addEventListener("input", (e) => {
-            searchQuery = e.target.value.trim().toLowerCase();
-            renderProducts();
+        document.getElementById("catalogSearch").addEventListener("input", (e) => {
+            searchTerm = e.target.value.trim().toLowerCase();
+            renderCatalog();
         });
 
-        productGrid.addEventListener("click", (e) => {
-            const btn = e.target.closest(".add-btn");
+        catalogGrid.addEventListener("click", (e) => {
+            const btn = e.target.closest(".add-item-btn");
             if (btn) {
-                addToBag(btn.dataset.id);
+                addGarment(btn.dataset.id);
                 openBag();
             }
         });
 
-        bagItems.addEventListener("click", (e) => {
-            const btn = e.target.closest(".qty-btn");
+        bagList.addEventListener("click", (e) => {
+            const btn = e.target.closest(".step-btn");
             if (!btn) return;
 
-            const idx = bag.findIndex((b) => b.id === btn.dataset.id);
+            const idx = bag.findIndex((item) => item.id === btn.dataset.id);
             if (idx === -1) return;
 
-            if (btn.dataset.action === "inc") {
+            if (btn.dataset.step === "inc") {
                 bag[idx].qty += 1;
             } else {
                 bag[idx].qty -= 1;
@@ -1394,41 +1594,41 @@
             renderBag();
         });
 
-        document.getElementById("cycleCapsuleBtn").addEventListener("click", () => {
-            capsuleIdx = (capsuleIdx + 1) % CAPSULE_DROPS.length;
-            document.getElementById("capsuleText").innerHTML = CAPSULE_DROPS[capsuleIdx];
+        document.getElementById("switchEditBtn").addEventListener("click", () => {
+            editionIndex = (editionIndex + 1) % EDITIONS.length;
+            document.getElementById("editionLabel").innerHTML = EDITIONS[editionIndex];
         });
 
         document.getElementById("openBagBtn").addEventListener("click", openBag);
         document.getElementById("closeBagBtn").addEventListener("click", closeBag);
-        backdrop.addEventListener("click", closeBag);
+        bagScrim.addEventListener("click", closeBag);
 
         document.getElementById("checkoutBtn").addEventListener("click", () => {
-            const note = document.getElementById("checkoutNote");
+            const note = document.getElementById("bagNote");
             if (!bag.length) {
-                note.textContent = "Add at least one garment first.";
+                note.textContent = "Please add at least one garment first.";
                 return;
             }
-            const holdCode = "SA-" + Math.floor(1000 + Math.random() * 9000);
+            const refCode = "DF-" + Math.floor(1000 + Math.random() * 9000);
             bag = [];
             saveBag();
             renderBag();
-            note.textContent = `Hold ${holdCode} registered for pickup.`;
+            note.textContent = `Hold reference ${refCode} recorded for showroom pickup.`;
         });
 
         document.getElementById("fittingForm").addEventListener("submit", (e) => {
             e.preventDefault();
-            const name = document.getElementById("clientName").value.trim();
-            const size = document.getElementById("sizePref").value;
-            const date = document.getElementById("visitDate").value;
-            const time = document.getElementById("visitTime").value;
+            const name = document.getElementById("apptName").value.trim();
+            const size = document.getElementById("apptSize").value;
+            const date = document.getElementById("apptDate").value;
+            const time = document.getElementById("apptTime").value;
             document.getElementById("fittingStatus").textContent =
-                `Fitting (${size}) reserved for ${name} on ${date} at ${time}.`;
+                `Fitting (${size}) scheduled for ${name} on ${date} at ${time}.`;
             e.target.reset();
         });
 
-        renderAuthBar();
-        renderProducts();
+        renderAuth();
+        renderCatalog();
         renderBag();
     </script>
 </body>
