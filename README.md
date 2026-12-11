@@ -26,7 +26,7 @@ Bag Hold References: Requesting a bag hold records the items and subtotal to /ba
 📁 Project Structure
 
 drix-fashion-style/
-├── index.html      Main web interface, views & modals
-├── style.css       Responsive styling & UI layout
-├── script.js       Storefront logic, bag state & Firebase Realtime Database sync
-└── README.md       Project documentation
+</br>├── index.html      Main web interface, views & modals
+</br>├── style.css       Responsive styling & UI layout
+</br>├── script.js       Storefront logic, bag state & Firebase Realtime Database sync
+</br>└── README.md       Project documentation
