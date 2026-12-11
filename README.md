@@ -19,9 +19,9 @@ JavaScript ES6+ ( script.js ) — Category and search filtering, size selection 
 Python 3 ( python -m http.server 8000 ) — Serves the project files locally over HTTP so ES module scripts () load without file:// restrictions.
 
 🛍️ Showroom & Bag Hold Details
-Size Range: Garments support sizes S, M, L, and XL with size selection reflected directly on cards and inside the shopping bag.
-Showroom Location & Hours: Based in Lapu-Lapu City; fittings run Tuesday through Sunday from 11:00 AM to 6:00 PM.
-Bag Hold References: Requesting a bag hold records the items and subtotal to /bagHolds (with local fallback) and generates a reference code ( DF-XXXX ) for showroom pickup.
+</br>Size Range: Garments support sizes S, M, L, and XL with size selection reflected directly on cards and inside the shopping bag.
+</br>Showroom Location & Hours: Based in Lapu-Lapu City; fittings run Tuesday through Sunday from 11:00 AM to 6:00 PM.
+</br>Bag Hold References: Requesting a bag hold records the items and subtotal to /bagHolds (with local fallback) and generates a reference code ( DF-XXXX ) for showroom pickup.
 
 📁 Project Structure
 
