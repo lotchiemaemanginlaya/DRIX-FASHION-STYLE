@@ -3,10 +3,10 @@
 DRIX FASHION STYLE is a web storefront and fitting appointment application built for tailored and resort apparel in Lapu-Lapu City. Customers can browse curated garments across categories, choose sizes (S, M, L, XL), filter or search pieces, manage items in a slide-over shopping bag, create member accounts, and schedule private or showroom fittings synced with Firebase Realtime Database.
 
 👥 Co-Owners & Project Team
-Lotchie Mae Manginlaya — Co-Founder & Brand Direction
-Katesie Ann Montemayor — Co-Founder & Visual Styling
-Cristeof Noval — Co-Founder & Inventory / Reservations
-Ian Carl Enriquez — Co-Founder & Quality Assurance / Fittings
+</br>Lotchie Mae Manginlaya — Co-Founder & Brand Direction
+</br>Katesie Ann Montemayor — Co-Founder & Visual Styling
+</br>Cristeof Noval — Co-Founder & Inventory / Reservations
+</br>Ian Carl Enriquez — Co-Founder & Quality Assurance / Fittings
 
 🛠️ Tech Stack & Multi-Module Architecture
 
